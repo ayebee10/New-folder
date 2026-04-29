@@ -1,0 +1,6 @@
+{
+    "editor.smoothScrolling": true,
+    "terminal.integrated.smoothScrolling": true,
+    "terminal.integrated.scrollback": 500,
+    "editor.cursorSmoothCaretAnimation": "on"
+}
