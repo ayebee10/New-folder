@@ -34,11 +34,11 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="relative py-24 overflow-hidden bg-white">
+    <section className="relative py-24 overflow-hidden bg-[#050c09] text-white">
       {/* Background elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/2 left-0 w-96 h-96 bg-accent-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-x-1/2"></div>
-        <div className="absolute top-1/4 right-0 w-96 h-96 bg-accent-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        <div className="absolute top-1/2 left-0 w-96 h-96 bg-accent-600 rounded-full mix-blend-multiply filter blur-3xl opacity-15 -translate-x-1/2"></div>
+        <div className="absolute top-1/4 right-0 w-96 h-96 bg-accent-500 rounded-full mix-blend-multiply filter blur-3xl opacity-15"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -50,11 +50,11 @@ export default function Testimonials() {
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-4">
+          <h2 className="text-4xl sm:text-5xl font-bold font-space text-white mb-4">
             Trusted by Industry
             <span className="text-gradient"> Leaders</span>
           </h2>
-          <p className="text-lg text-dark-600 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
             Hear what our clients say about partnering with Ganar Biofuel
           </p>
         </motion.div>
@@ -70,7 +70,7 @@ export default function Testimonials() {
               viewport={{ once: true }}
               className="group"
             >
-              <div className="relative bg-white border border-dark-200 rounded-2xl p-8 h-full hover:shadow-xl hover:border-accent-300 transition-all hover:-translate-y-2">
+              <div className="relative bg-white/5 border border-white/10 rounded-2xl p-8 h-full hover:shadow-xl hover:border-accent-400/40 transition-all hover:-translate-y-2 backdrop-blur-sm">
                 {/* Quote icon */}
                 <div className="absolute top-4 right-4 opacity-10 group-hover:opacity-20 transition-opacity">
                   <Quote className="w-12 h-12 text-accent-600" />
@@ -84,22 +84,22 @@ export default function Testimonials() {
                 </div>
 
                 {/* Content */}
-                <p className="text-dark-700 mb-6 leading-relaxed italic">
+                <p className="text-slate-300 mb-6 leading-relaxed italic">
                   "{testimonial.content}"
                 </p>
 
                 {/* Author */}
-                <div className="flex items-center gap-4 pt-6 border-t border-dark-100">
+                <div className="flex items-center gap-4 pt-6 border-t border-white/10">
                   <img
                     src={testimonial.img}
                     alt={testimonial.name}
-                    className="w-12 h-12 rounded-full bg-dark-100"
+                    className="w-12 h-12 rounded-full bg-white/10"
                   />
                   <div>
-                    <h4 className="font-semibold text-dark-900 text-sm">
+                    <h4 className="font-semibold text-white text-sm">
                       {testimonial.name}
                     </h4>
-                    <p className="text-dark-600 text-xs">{testimonial.role}</p>
+                    <p className="text-slate-400 text-xs">{testimonial.role}</p>
                   </div>
                 </div>
               </div>
@@ -113,7 +113,7 @@ export default function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           viewport={{ once: true }}
-          className="grid md:grid-cols-4 gap-8 text-center pt-12 border-t border-dark-200"
+          className="grid md:grid-cols-4 gap-8 text-center pt-12 border-t border-white/10"
         >
           {[
             { number: '500+', label: 'Happy Clients' },
@@ -125,7 +125,7 @@ export default function Testimonials() {
               <div className="text-4xl font-bold text-accent-600 mb-2">
                 {stat.number}
               </div>
-              <p className="text-dark-600">{stat.label}</p>
+              <p className="text-slate-400">{stat.label}</p>
             </div>
           ))}
         </motion.div>

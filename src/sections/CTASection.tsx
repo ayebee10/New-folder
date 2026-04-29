@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button'
 
 export default function CTASection() {
   return (
-    <section className="relative py-24 overflow-hidden bg-gradient-to-b from-white to-dark-50">
+    <section className="relative py-24 overflow-hidden bg-[#07100d] text-white">
       {/* Background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/2 w-96 h-96 bg-accent-600 rounded-full mix-blend-multiply filter blur-3xl opacity-30 -translate-x-1/2 -translate-y-1/2"></div>
@@ -48,7 +48,7 @@ export default function CTASection() {
               </h2>
 
               {/* Subtext */}
-              <p className="text-lg text-dark-300 mb-8 max-w-2xl mx-auto">
+              <p className="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">
                 Join over 500 companies already leveraging Ganar's premium biofuel solutions to power their operations sustainably.
               </p>
 
@@ -85,13 +85,17 @@ export default function CTASection() {
                   Start Your Journey
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                <Button variant="outline" size="lg">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+                >
                   Schedule Demo
                 </Button>
               </motion.div>
 
               {/* Support text */}
-              <p className="text-dark-400 text-sm">
+              <p className="text-slate-400 text-sm">
                 No credit card required • Free consultation • Response in 24 hours
               </p>
             </div>
@@ -106,14 +110,14 @@ export default function CTASection() {
           viewport={{ once: true }}
           className="mt-16 text-center"
         >
-          <p className="text-dark-600 mb-6">
+          <p className="text-slate-400 mb-6">
             Or connect with our team directly
           </p>
           <motion.div
-            className="inline-flex items-center gap-4 px-8 py-4 bg-white border-2 border-dark-200 rounded-xl hover:border-accent-300 transition-colors group cursor-pointer"
+            className="inline-flex items-center gap-4 px-8 py-4 bg-white/5 border border-white/10 rounded-xl hover:border-accent-300 transition-colors group cursor-pointer"
             whileHover={{ scale: 1.05 }}
           >
-            <span className="font-semibold text-dark-900">
+            <span className="font-semibold text-white">
               hello@ganarbiofuel.com
             </span>
             <ArrowRight className="w-5 h-5 text-accent-600 group-hover:translate-x-1 transition-transform" />

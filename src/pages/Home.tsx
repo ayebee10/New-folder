@@ -9,7 +9,7 @@ import CTASection from '@/sections/CTASection'
 
 export default function Home() {
   return (
-    <main className="w-full">
+    <main className="w-full bg-[#050b08]">
       <Hero />
       <BiofuelShowcase />
       <SolutionsCards />

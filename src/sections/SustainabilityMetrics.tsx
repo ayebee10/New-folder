@@ -32,7 +32,7 @@ const Counter: React.FC<CounterProps> = ({ end, label, suffix = '' }) => {
         {count}
         {suffix}
       </div>
-      <p className="text-dark-600">{label}</p>
+      <p className="text-slate-300">{label}</p>
     </div>
   )
 }
@@ -46,9 +46,9 @@ const metrics = [
 
 export default function SustainabilityMetrics() {
   return (
-    <section className="relative py-24 overflow-hidden bg-white">
+    <section className="relative py-24 overflow-hidden bg-[#050c09] text-white">
       {/* Background decoration */}
-      <div className="absolute left-0 bottom-0 w-96 h-96 bg-accent-100 rounded-full filter blur-3xl opacity-30 -translate-x-1/2 translate-y-1/2"></div>
+      <div className="absolute left-0 bottom-0 w-96 h-96 bg-accent-600 rounded-full filter blur-3xl opacity-20 -translate-x-1/2 translate-y-1/2"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -59,11 +59,11 @@ export default function SustainabilityMetrics() {
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-4">
+          <h2 className="text-4xl sm:text-5xl font-bold font-space text-white mb-4">
             Our Impact on{' '}
             <span className="text-gradient">Sustainability</span>
           </h2>
-          <p className="text-lg text-dark-600 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
             Real numbers from our commitment to a cleaner, greener planet.
           </p>
         </motion.div>
@@ -83,7 +83,7 @@ export default function SustainabilityMetrics() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="p-8 bg-gradient-to-br from-accent-50 to-white border border-accent-200 rounded-2xl hover:shadow-xl transition-shadow"
+              className="p-8 bg-white/5 border border-white/10 rounded-2xl hover:shadow-xl transition-shadow backdrop-blur-sm"
             >
               <Counter end={metric.end} label={metric.label} suffix={metric.suffix} />
             </motion.div>
@@ -101,7 +101,7 @@ export default function SustainabilityMetrics() {
           {/* Left side - Benefits */}
           <div className="space-y-8">
             <div>
-              <h3 className="text-3xl font-bold text-dark-900 mb-6">
+              <h3 className="text-3xl font-bold text-white mb-6">
                 Environmental Benefits
               </h3>
             </div>
@@ -138,14 +138,14 @@ export default function SustainabilityMetrics() {
                   viewport={{ once: true }}
                   className="flex gap-4"
                 >
-                  <div className="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-accent-500/10 rounded-lg flex items-center justify-center flex-shrink-0 border border-accent-400/20">
                     <Icon className="w-6 h-6 text-accent-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-dark-900 mb-1">
+                    <h4 className="font-semibold text-white mb-1">
                       {benefit.title}
                     </h4>
-                    <p className="text-dark-600 text-sm">{benefit.description}</p>
+                    <p className="text-slate-400 text-sm">{benefit.description}</p>
                   </div>
                 </motion.div>
               )

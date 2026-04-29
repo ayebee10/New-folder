@@ -36,9 +36,9 @@ const timelineEvents = [
 
 export default function Timeline() {
   return (
-    <section className="relative py-24 overflow-hidden bg-gradient-to-b from-dark-50 to-white">
+    <section className="relative py-24 overflow-hidden bg-[#07100d] text-white">
       {/* Background elements */}
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-accent-200 rounded-full filter blur-3xl opacity-20 -translate-y-1/2"></div>
+      <div className="absolute top-1/2 right-0 w-96 h-96 bg-accent-500 rounded-full filter blur-3xl opacity-15 -translate-y-1/2"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -49,10 +49,10 @@ export default function Timeline() {
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-4">
+          <h2 className="text-4xl sm:text-5xl font-bold font-space text-white mb-4">
             Our <span className="text-gradient">Journey</span>
           </h2>
-          <p className="text-lg text-dark-600 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
             From ambitious startup to India's leading biofuel innovator
           </p>
         </motion.div>
@@ -75,14 +75,14 @@ export default function Timeline() {
               >
                 {/* Content */}
                 <div className={`md:w-5/12 ${idx % 2 === 0 ? 'md:text-right' : ''}`}>
-                  <div className="bg-white border border-dark-200 rounded-2xl p-8 hover:shadow-xl hover:border-accent-300 transition-all">
+                  <div className="bg-white/5 border border-white/10 rounded-2xl p-8 hover:shadow-xl hover:border-accent-400/40 transition-all backdrop-blur-sm">
                     <span className="inline-block text-accent-600 font-bold text-lg mb-2">
                       {event.year}
                     </span>
-                    <h3 className="text-2xl font-bold text-dark-900 mb-3">
+                    <h3 className="text-2xl font-bold text-white mb-3">
                       {event.title}
                     </h3>
-                    <p className="text-dark-600 leading-relaxed">
+                    <p className="text-slate-400 leading-relaxed">
                       {event.description}
                     </p>
                   </div>
@@ -94,7 +94,7 @@ export default function Timeline() {
                     whileInView={{ scale: [1, 1.2, 1] }}
                     transition={{ duration: 0.6 }}
                     viewport={{ once: true }}
-                    className="w-6 h-6 bg-accent-600 rounded-full border-4 border-white shadow-lg flex items-center justify-center"
+                    className="w-6 h-6 bg-accent-600 rounded-full border-4 border-[#07100d] shadow-lg flex items-center justify-center"
                   >
                     <div className="w-3 h-3 bg-accent-400 rounded-full"></div>
                   </motion.div>
@@ -115,14 +115,14 @@ export default function Timeline() {
           viewport={{ once: true }}
           className="mt-20 text-center"
         >
-          <div className="inline-flex items-center gap-3 px-6 py-3 bg-accent-100 border border-accent-200 rounded-full">
+          <div className="inline-flex items-center gap-3 px-6 py-3 bg-accent-500/10 border border-accent-400/20 rounded-full">
             <ChevronRight className="w-5 h-5 text-accent-600" />
-            <span className="font-semibold text-accent-700">What's Next?</span>
+            <span className="font-semibold text-accent-300">What's Next?</span>
           </div>
-          <h3 className="text-3xl font-bold text-dark-900 mt-6 mb-4">
+          <h3 className="text-3xl font-bold text-white mt-6 mb-4">
             Building the Future of Energy
           </h3>
-          <p className="text-lg text-dark-600 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
             By 2030, we aim to be the global leader in sustainable biofuel production with operations in 50+ countries.
           </p>
         </motion.div>

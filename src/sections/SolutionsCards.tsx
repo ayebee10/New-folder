@@ -54,11 +54,11 @@ export default function SolutionsCards() {
   }
 
   return (
-    <section className="relative py-24 overflow-hidden bg-gradient-to-b from-white to-dark-50">
+    <section className="relative py-24 overflow-hidden bg-[#07100d] text-white">
       {/* Background elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent-200 rounded-full filter blur-3xl opacity-20 -translate-y-1/2"></div>
+      <div className="absolute top-0 right-0 w-96 h-96 bg-accent-500 rounded-full filter blur-3xl opacity-15 -translate-y-1/2"></div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
           <motion.div
@@ -67,11 +67,11 @@ export default function SolutionsCards() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-4">
+            <h2 className="text-4xl sm:text-5xl font-bold font-space text-white mb-4">
               Complete Biofuel
               <span className="text-gradient"> Solutions</span>
             </h2>
-            <p className="text-lg text-dark-600 max-w-2xl mx-auto">
+            <p className="text-lg text-slate-400 max-w-2xl mx-auto">
               Tailored products and services for every industry and application need.
             </p>
           </motion.div>
@@ -89,22 +89,22 @@ export default function SolutionsCards() {
             const Icon = solution.icon
             return (
               <motion.div key={idx} variants={cardVariants}>
-                <Card variant="gradient" className="h-full group hover:shadow-2xl">
+                <Card variant="dark" className="h-full group border-white/10 bg-white/5 hover:shadow-2xl hover:shadow-black/20">
                   <CardHeader>
                     <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${solution.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                       <Icon className="w-6 h-6 text-white" />
                     </div>
-                    <CardTitle className="text-dark-900">
+                    <CardTitle className="text-white">
                       {solution.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <CardDescription className="text-dark-600">
+                    <CardDescription className="text-slate-400">
                       {solution.description}
                     </CardDescription>
                     <ul className="space-y-2">
                       {solution.features.map((feature, fidx) => (
-                        <li key={fidx} className="flex items-start gap-2 text-sm text-dark-600">
+                        <li key={fidx} className="flex items-start gap-2 text-sm text-slate-300">
                           <div className="w-1.5 h-1.5 rounded-full bg-accent-600 mt-1.5 flex-shrink-0"></div>
                           {feature}
                         </li>
@@ -132,10 +132,10 @@ export default function SolutionsCards() {
           viewport={{ once: true }}
           className="text-center pt-12"
         >
-          <p className="text-dark-600 mb-6">
+          <p className="text-slate-400 mb-6">
             Need a custom solution?
           </p>
-          <button className="inline-flex items-center gap-2 px-8 py-4 bg-dark-900 text-white rounded-lg hover:bg-dark-800 font-semibold transition-colors group">
+          <button className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-500 text-white rounded-lg hover:bg-emerald-400 font-semibold transition-colors group">
             Get Custom Quote
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </button>
