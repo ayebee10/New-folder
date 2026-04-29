@@ -39,39 +39,44 @@ export default function Navbar() {
             ? 'bg-[linear-gradient(180deg,rgba(3,14,10,0.96)_0%,rgba(7,22,16,0.86)_100%)] backdrop-blur-xl border-b border-emerald-300/25 shadow-[0_10px_40px_rgba(0,0,0,0.35)]'
             : scrolled
               ? 'bg-white/80 backdrop-blur-md shadow-lg border-b border-dark-100'
-              : 'bg-white'
+              : 'bg-white shadow-sm border-b border-dark-100/80'
         )}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between gap-6 h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 group">
+            <Link to="/" className="flex items-center gap-3 group md:min-w-[260px]">
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-accent-400 to-emerald-300 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity blur-md"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-accent-400 to-emerald-300 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity blur-md"></div>
                 <div
                   className={cn(
-                    'relative p-2 rounded-lg transition-all duration-300',
+                    'relative p-2.5 rounded-xl transition-all duration-300',
                     showDarkHomeNav
                       ? 'bg-gradient-to-br from-emerald-400/20 to-white/10 border border-emerald-300/20 shadow-[0_0_30px_rgba(34,197,94,0.18)]'
                       : 'bg-white'
                   )}
                 >
-                  <div className="w-6 h-6 bg-gradient-to-br from-accent-600 to-accent-700 rounded-md"></div>
+                  <div className="w-7 h-7 bg-gradient-to-br from-accent-500 to-accent-700 rounded-lg"></div>
                 </div>
               </div>
-              <div className="hidden sm:block">
+              <div className="hidden sm:block text-left">
                 <h1
                   className={cn(
-                    'text-sm font-bold tracking-[0.08em]',
+                    'text-base font-bold font-space tracking-[0.08em] leading-none',
                     showDarkHomeNav ? 'text-white' : 'text-dark-900'
                   )}
                 >
-                  GANAR
+                  GANAR BIOFUELS
                 </h1>
-                <p className={cn('text-xs', showDarkHomeNav ? 'text-emerald-100/80' : 'text-dark-500')}>
+                <p
+                  className={cn(
+                    'mt-1 text-xs font-medium tracking-[0.04em]',
+                    showDarkHomeNav ? 'text-emerald-100/85' : 'text-dark-500'
+                  )}
+                >
                   Clean Energy
                 </p>
               </div>
@@ -80,7 +85,7 @@ export default function Navbar() {
             {/* Desktop Menu */}
             <div
               className={cn(
-                'hidden md:flex items-center gap-1',
+                'hidden md:flex flex-1 items-center justify-center gap-1',
                 showDarkHomeNav && 'rounded-full border border-emerald-300/15 bg-emerald-400/8 px-2 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
               )}
             >
@@ -126,13 +131,14 @@ export default function Navbar() {
             </div>
 
             {/* Desktop CTA */}
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden md:flex items-center justify-end gap-3 md:min-w-[220px]">
               <Button
                 variant="outline"
                 size="sm"
                 className={cn(
-                  showDarkHomeNav && 'border-white/15 bg-white/6 text-white hover:bg-white/12 hover:text-white backdrop-blur-sm'
-                  showDarkHomeNav && 'border-emerald-300/20 bg-emerald-400/10 text-emerald-50 hover:bg-emerald-400/16 hover:text-white backdrop-blur-sm'
+                  showDarkHomeNav
+                    ? 'border-emerald-300/20 bg-emerald-400/10 text-emerald-50 hover:bg-emerald-400/16 hover:text-white backdrop-blur-sm'
+                    : 'border-dark-200 text-dark-700 hover:bg-accent-50'
                 )}
               >
                 Sign In
@@ -141,7 +147,9 @@ export default function Navbar() {
                 variant="glow"
                 size="sm"
                 className={cn(
-                  showDarkHomeNav && 'bg-gradient-to-r from-emerald-400 to-accent-500 text-white hover:from-emerald-300 hover:to-accent-400 shadow-[0_12px_30px_rgba(34,197,94,0.28)]'
+                  showDarkHomeNav
+                    ? 'bg-gradient-to-r from-emerald-400 to-accent-500 text-white hover:from-emerald-300 hover:to-accent-400 shadow-[0_12px_30px_rgba(34,197,94,0.28)]'
+                    : 'bg-gradient-to-r from-accent-500 to-accent-600 text-white hover:from-accent-400 hover:to-accent-500'
                 )}
               >
                 Get Started
