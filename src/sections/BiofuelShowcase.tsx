@@ -1,6 +1,11 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Leaf, Droplets, Zap, Sprout, Trash2, Cpu } from 'lucide-react'
+import cngVideo from '../assets/CNG-Electricity.mp4'
+import cngPlantImage from '../assets/CNG Upgradation Technology.jpeg'
+
+const industryImageUrl =
+  'https://images.pexels.com/photos/36666950/pexels-photo-36666950.jpeg?cs=srgb&dl=pexels-ian-taylor-2156586581-36666950.jpg&fm=jpg'
 
 const features = [
   {
@@ -25,7 +30,7 @@ const features = [
     icon: Sprout,
     title: 'Rural Empowerment',
     description: 'Providing additional income opportunities for farmers.',
-    color: 'from-green-500 to-green-400',
+    color: 'from-sky-500 to-blue-500',
   },
 ]
 
@@ -40,8 +45,8 @@ export default function BiofuelShowcase() {
   const y = useTransform(scrollYProgress, [0, 0.5], [50, 0])
 
   return (
-    <section className="relative py-24 overflow-hidden bg-[#08110d] text-white" ref={containerRef}>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(34,197,94,0.12),_transparent_32%),linear-gradient(180deg,_rgba(8,17,13,0.96)_0%,_rgba(6,11,9,1)_100%)]" />
+    <section className="relative py-24 overflow-hidden bg-[#050b08] text-white" ref={containerRef}>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.1),_transparent_32%),linear-gradient(180deg,_rgba(5,11,8,1)_0%,_rgba(5,11,8,1)_100%)]" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -99,7 +104,7 @@ export default function BiofuelShowcase() {
             <h3 className="text-2xl font-bold text-white mb-4">
               Benefits of Compressed Bio Gas
             </h3>
-            <p className="text-lg max-w-3xl mx-auto italic font-semibold text-emerald-300">
+            <p className="text-lg max-w-3xl mx-auto italic font-semibold text-sky-300">
               "Turning today's waste into tomorrow's energy."
             </p>
           </motion.div>
@@ -129,7 +134,7 @@ export default function BiofuelShowcase() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-gradient-to-br from-emerald-500/10 to-white/5 border border-white/10 rounded-xl p-8 text-center hover:shadow-lg transition-shadow"
+              className="bg-gradient-to-br from-sky-500/10 to-white/5 border border-white/10 rounded-xl p-8 text-center hover:shadow-lg transition-shadow"
             >
               <h4 className="text-2xl font-bold text-accent-700 mb-2">
                 {item.title}
@@ -137,6 +142,40 @@ export default function BiofuelShowcase() {
               <p className="text-slate-300">{item.description}</p>
             </div>
           ))}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          viewport={{ once: true }}
+          className="mt-20 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]"
+        >
+          <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/5">
+            <video
+              src={cngVideo}
+              controls
+              muted
+              playsInline
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="grid gap-6">
+            <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/5">
+              <img
+                src={cngPlantImage}
+                alt="CNG upgradation technology plant view"
+                className="h-64 w-full object-cover"
+              />
+            </div>
+            <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/5">
+              <img
+                src={industryImageUrl}
+                alt="Industrial gas facility at night"
+                className="h-64 w-full object-cover"
+              />
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

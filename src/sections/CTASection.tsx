@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button'
 
 export default function CTASection() {
   return (
-    <section className="relative py-24 overflow-hidden bg-[#07100d] text-white">
+    <section className="relative py-24 overflow-hidden bg-[#050b08] text-white">
       {/* Background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/2 w-96 h-96 bg-accent-600 rounded-full mix-blend-multiply filter blur-3xl opacity-30 -translate-x-1/2 -translate-y-1/2"></div>

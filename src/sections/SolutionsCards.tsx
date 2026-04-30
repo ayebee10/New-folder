@@ -22,7 +22,7 @@ const solutions = [
     title: 'Agricultural Solutions',
     description: 'Biofuel products designed specifically for farming and agricultural machinery.',
     features: ['Sustainable', 'High performance', 'Farmer approved'],
-    color: 'from-green-500 to-green-400',
+    color: 'from-sky-500 to-blue-500',
   },
   {
     icon: Container,
@@ -54,7 +54,7 @@ export default function SolutionsCards() {
   }
 
   return (
-    <section className="relative py-24 overflow-hidden bg-[#07100d] text-white">
+    <section className="relative py-24 overflow-hidden bg-[#050b08] text-white">
       {/* Background elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-accent-500 rounded-full filter blur-3xl opacity-15 -translate-y-1/2"></div>
 
@@ -135,7 +135,7 @@ export default function SolutionsCards() {
           <p className="text-slate-400 mb-6">
             Need a custom solution?
           </p>
-          <button className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-500 text-white rounded-lg hover:bg-emerald-400 font-semibold transition-colors group">
+          <button className="inline-flex items-center gap-2 px-8 py-4 bg-accent-500 text-white rounded-lg hover:bg-accent-400 font-semibold transition-colors group">
             Get Custom Quote
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </button>

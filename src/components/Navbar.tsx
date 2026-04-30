@@ -2,14 +2,15 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Button } from './ui/Button'
 import { cn } from '../utils/cn'
+import logoImage from '../assets/logo.jpeg'
 
 const navItems = [
   { label: 'Home', href: '/' },
   { label: 'About Ganar', href: '/about' },
   { label: 'Products & Solutions', href: '/products' },
   { label: 'Sustainability', href: '/sustainability' },
+  { label: 'Career', href: '/career' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -45,13 +46,8 @@ export default function Navbar() {
           <div className="flex items-center justify-between gap-6 h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group md:min-w-[260px]">
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-accent-400 to-emerald-300 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity blur-md"></div>
-                <div
-                  className="relative p-2.5 rounded-xl transition-all duration-300 bg-white"
-                >
-                  <div className="w-7 h-7 bg-gradient-to-br from-accent-500 to-accent-700 rounded-lg"></div>
-                </div>
+              <div className="relative rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-dark-100 transition-transform duration-300 group-hover:scale-[1.02]">
+                <img src={logoImage} alt="Ganar logo" className="h-10 w-10 rounded-lg object-cover" />
               </div>
               <div className="hidden sm:block text-left">
                 <h1 className="text-base font-bold font-space tracking-[0.08em] leading-none text-dark-900">
@@ -99,23 +95,7 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Desktop CTA */}
-            <div className="hidden md:flex items-center justify-end gap-3 md:min-w-[220px]">
-              <Button
-                variant="outline"
-                size="sm"
-                className="border-dark-200 text-dark-700 hover:bg-accent-50"
-              >
-                Sign In
-              </Button>
-              <Button
-                variant="glow"
-                size="sm"
-                className="bg-gradient-to-r from-accent-500 to-accent-600 text-white hover:from-accent-400 hover:to-accent-500"
-              >
-                Get Started
-              </Button>
-            </div>
+            <div className="hidden md:block md:min-w-[220px]" />
 
             {/* Mobile Menu Button */}
             <button
@@ -166,22 +146,6 @@ export default function Navbar() {
                   </Link>
                 )
               })}
-              <div className="pt-2 space-y-2 border-t border-dark-200">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="w-full"
-                >
-                  Sign In
-                </Button>
-                <Button
-                  variant="glow"
-                  size="sm"
-                  className="w-full"
-                >
-                  Get Started
-                </Button>
-              </div>
             </div>
           </motion.div>
         )}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Clock } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 export default function Contact() {
@@ -25,149 +25,78 @@ export default function Contact() {
   }
 
   const contactInfo = [
-    {
-      icon: Mail,
-      label: 'Email',
-      value: 'hello@ganarbiofuel.com',
-      href: 'mailto:hello@ganarbiofuel.com',
-    },
-    {
-      icon: Phone,
-      label: 'Phone',
-      value: '+91 98765 43210',
-      href: 'tel:+919876543210',
-    },
-    {
-      icon: MapPin,
-      label: 'Location',
-      value: 'Bangalore, India',
-      href: '#',
-    },
-    {
-      icon: Clock,
-      label: 'Hours',
-      value: '9 AM - 6 PM IST',
-      href: '#',
-    },
+    { icon: Mail, label: 'Email', value: 'info@ganarindustries.in', href: 'mailto:info@ganarindustries.in' },
+    { icon: Phone, label: 'Phone', value: '+91 7209105314', href: 'tel:+917209105314' },
+    { icon: MapPin, label: 'Location', value: 'Mumbai, Noida, Patna', href: '#' },
+    { icon: Clock, label: 'Hours', value: '9 AM - 6 PM IST', href: '#' },
   ]
 
   return (
-    <main className="w-full">
-      {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero pt-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold font-space text-dark-900 mb-6">
-              Get in <span className="text-gradient">Touch</span>
+    <main className="w-full bg-[#050b08] text-white">
+      <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#050b08]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.2),_transparent_34%),linear-gradient(180deg,_#07110d_0%,_#050b08_100%)]" />
+        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center px-4 py-16 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-4xl">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.28em] text-sky-200">Contact</p>
+            <h1 className="mb-6 font-space text-5xl font-bold leading-[0.95] text-white sm:text-6xl lg:text-7xl">
+              Start the conversation
+              <span className="block bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                with the GANAR team.
+              </span>
             </h1>
-            <p className="text-xl text-dark-600 max-w-2xl mx-auto mb-10">
-              Have questions? Our team is here to help you find the perfect biofuel solution.
+            <p className="max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
+              Reach out for plant development, partnerships, technology discussions, or project planning support.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16">
-            {/* Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl font-bold text-dark-900 mb-8">Send us a Message</h2>
+      <section className="bg-[#050b08] py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-16 lg:grid-cols-2">
+            <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }}>
+              <h2 className="mb-8 text-3xl font-bold text-white">Send us a Message</h2>
               <form onSubmit={handleSubmit} className="space-y-6">
+                {[
+                  { label: 'Full Name', name: 'name', type: 'text', placeholder: 'Your name' },
+                  { label: 'Email', name: 'email', type: 'email', placeholder: 'your@email.com' },
+                  { label: 'Company', name: 'company', type: 'text', placeholder: 'Your company' },
+                ].map((field) => (
+                  <div key={field.name}>
+                    <label className="mb-2 block text-sm font-semibold text-slate-200">{field.label}</label>
+                    <input
+                      type={field.type}
+                      name={field.name}
+                      value={formData[field.name as keyof typeof formData]}
+                      onChange={handleChange}
+                      className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 focus:border-accent-500 focus:outline-none"
+                      placeholder={field.placeholder}
+                      required={field.name !== 'company'}
+                    />
+                  </div>
+                ))}
                 <div>
-                  <label className="block text-sm font-semibold text-dark-900 mb-2">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-dark-300 rounded-lg focus:outline-none focus:border-accent-600 transition-colors"
-                    placeholder="Your name"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-dark-900 mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-dark-300 rounded-lg focus:outline-none focus:border-accent-600 transition-colors"
-                    placeholder="your@email.com"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-dark-900 mb-2">
-                    Company
-                  </label>
-                  <input
-                    type="text"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-dark-300 rounded-lg focus:outline-none focus:border-accent-600 transition-colors"
-                    placeholder="Your company"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-dark-900 mb-2">
-                    Message
-                  </label>
+                  <label className="mb-2 block text-sm font-semibold text-slate-200">Message</label>
                   <textarea
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-dark-300 rounded-lg focus:outline-none focus:border-accent-600 transition-colors resize-none h-32"
+                    className="h-32 w-full resize-none rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 focus:border-accent-500 focus:outline-none"
                     placeholder="Tell us about your inquiry..."
                     required
-                  ></textarea>
+                  />
                 </div>
-
-                <Button
-                  type="submit"
-                  variant="glow"
-                  size="lg"
-                  className="w-full"
-                >
-                  Send Message
-                </Button>
+                <Button type="submit" variant="glow" size="lg" className="w-full">Send Message</Button>
               </form>
             </motion.div>
 
-            {/* Contact Info */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="space-y-8"
-            >
+            <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }} className="space-y-8">
               <div>
-                <h2 className="text-3xl font-bold text-dark-900 mb-8">Contact Information</h2>
-                <p className="text-dark-600 leading-relaxed mb-8">
-                  Reach out to our team and we'll get back to you within 24 hours. We're here to discuss your sustainability goals and find the perfect biofuel solution for your needs.
+                <h2 className="mb-8 text-3xl font-bold text-white">Contact Information</h2>
+                <p className="mb-8 leading-8 text-slate-300">
+                  Reach out to our team and we&apos;ll get back to you quickly. Head office operations are coordinated from Mumbai, with plant activity centered in Lalitpur, Uttar Pradesh.
                 </p>
               </div>
-
               <div className="space-y-6">
                 {contactInfo.map((info, idx) => {
                   const Icon = info.icon
@@ -177,36 +106,38 @@ export default function Contact() {
                       href={info.href}
                       initial={{ opacity: 0, y: 10 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: idx * 0.1 }}
+                      transition={{ duration: 0.6, delay: idx * 0.08 }}
                       viewport={{ once: true }}
-                      className="flex items-start gap-4 p-6 bg-dark-50 rounded-lg hover:bg-accent-50 transition-colors group"
+                      className="flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-accent-400/30"
                     >
-                      <div className="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-accent-200 transition-colors">
-                        <Icon className="w-6 h-6 text-accent-600" />
+                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border border-accent-400/20 bg-accent-500/10">
+                        <Icon className="h-6 w-6 text-accent-500" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-dark-900">{info.label}</h4>
-                        <p className="text-dark-600 group-hover:text-accent-600 transition-colors">
-                          {info.value}
-                        </p>
+                        <h4 className="font-semibold text-white">{info.label}</h4>
+                        <p className="text-slate-300">{info.value}</p>
                       </div>
                     </motion.a>
                   )
                 })}
               </div>
-
-              {/* Map placeholder */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                viewport={{ once: true }}
-                className="w-full h-64 bg-dark-200 rounded-lg flex items-center justify-center overflow-hidden group"
-              >
-                <div className="w-full h-full bg-gradient-to-br from-accent-600/20 to-accent-400/10 flex items-center justify-center">
-                  <MapPin className="w-12 h-12 text-accent-600/30" />
+              <div className="rounded-xl border border-white/10 bg-gradient-to-br from-sky-500/10 to-indigo-400/10 p-8">
+                <h3 className="mb-4 text-xl font-bold text-white">Office and Plant Presence</h3>
+                <div className="space-y-3 text-slate-300">
+                  <p><strong className="text-white">Head office:</strong> Mumbai</p>
+                  <p><strong className="text-white">Offices:</strong> Mumbai, Noida, Patna</p>
+                  <p><strong className="text-white">Plant location:</strong> Lalitpur, Uttar Pradesh</p>
+                  <p><strong className="text-white">Coordinates:</strong> 24°37'37.2"N 78°43'40.2"E</p>
+                  <a
+                    href="https://www.google.com/maps?q=24.627,78.727833"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-block pt-2 text-accent-400 hover:text-accent-300"
+                  >
+                    Open plant location in Google Maps
+                  </a>
                 </div>
-              </motion.div>
+              </div>
             </motion.div>
           </div>
         </div>

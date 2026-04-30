@@ -46,7 +46,7 @@ const metrics = [
 
 export default function SustainabilityMetrics() {
   return (
-    <section className="relative py-24 overflow-hidden bg-[#050c09] text-white">
+    <section className="relative py-24 overflow-hidden bg-[#050b08] text-white">
       {/* Background decoration */}
       <div className="absolute left-0 bottom-0 w-96 h-96 bg-accent-600 rounded-full filter blur-3xl opacity-20 -translate-x-1/2 translate-y-1/2"></div>
 

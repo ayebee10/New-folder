@@ -8,6 +8,7 @@ import About from './pages/About'
 import Products from './pages/Products'
 import Sustainability from './pages/Sustainability'
 import Contact from './pages/Contact'
+import Career from './pages/Career'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/products" element={<Products />} />
             <Route path="/sustainability" element={<Sustainability />} />
+            <Route path="/career" element={<Career />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
         </Suspense>

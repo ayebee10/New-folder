@@ -1,118 +1,70 @@
 import { motion } from 'framer-motion'
-import { Leaf, Droplets, Wind, Recycle, Zap, Globe } from 'lucide-react'
+import { Droplets, Globe, Leaf, Recycle, Wind, Zap } from 'lucide-react'
 
 const initiatives = [
-  {
-    icon: Leaf,
-    title: 'Carbon Neutral Operations',
-    description: 'All facilities powered by 100% renewable energy sources',
-  },
-  {
-    icon: Droplets,
-    title: 'Water Conservation',
-    description: 'Advanced recycling reduces water usage by 80%',
-  },
-  {
-    icon: Wind,
-    title: 'Renewable Energy',
-    description: 'Solar and wind power our entire production chain',
-  },
-  {
-    icon: Recycle,
-    title: 'Zero Waste',
-    description: 'All byproducts are recycled or repurposed',
-  },
-  {
-    icon: Zap,
-    title: 'Clean Emissions',
-    description: 'Production releases significantly lower CO2',
-  },
-  {
-    icon: Globe,
-    title: 'Global Standards',
-    description: 'Compliance with international sustainability benchmarks',
-  },
+  { icon: Leaf, title: 'Carbon-Conscious Operations', description: 'Lower-emission systems built into production planning.' },
+  { icon: Droplets, title: 'Water Conservation', description: 'Recycling loops designed to reduce fresh-water demand.' },
+  { icon: Wind, title: 'Renewable Energy Integration', description: 'Cleaner inputs across the plant energy chain.' },
+  { icon: Recycle, title: 'Residue Reuse', description: 'By-products are reused, recycled, or directed into value streams.' },
+  { icon: Zap, title: 'Energy Efficiency', description: 'Improved yield and operational efficiency through better process design.' },
+  { icon: Globe, title: 'Standards Alignment', description: 'Sustainability execution aligned with credible reporting benchmarks.' },
 ]
 
 export default function Sustainability() {
   return (
-    <main className="w-full">
-      {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero pt-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold font-space text-dark-900 mb-6">
-              Our <span className="text-gradient">Sustainability</span> Commitment
+    <main className="w-full bg-[#050b08] text-white">
+      <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#050b08]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.2),_transparent_34%),linear-gradient(180deg,_#07110d_0%,_#050b08_100%)]" />
+        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center px-4 py-16 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-4xl">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.28em] text-sky-200">Sustainability</p>
+            <h1 className="mb-6 font-space text-5xl font-bold leading-[0.95] text-white sm:text-6xl lg:text-7xl">
+              Cleaner operations
+              <span className="block bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                as a core design choice.
+              </span>
             </h1>
-            <p className="text-xl text-dark-600 max-w-2xl mx-auto mb-10">
-              Leading the charge toward a sustainable future through innovative green practices and environmental stewardship.
+            <p className="max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
+              Our sustainability work is not a side note. It is built into feedstock selection, process engineering, emissions strategy, and plant-level performance.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Initiatives Grid */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl font-bold font-space text-dark-900 mb-4">
-              Environmental <span className="text-gradient">Initiatives</span>
-            </h2>
+      <section className="bg-[#050b08] py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="mb-16 text-center">
+            <h2 className="font-space text-4xl font-bold text-white sm:text-5xl">Environmental <span className="text-gradient">Initiatives</span></h2>
           </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {initiatives.map((initiative, idx) => {
               const Icon = initiative.icon
               return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="bg-gradient-to-br from-accent-50 to-white border border-accent-200 rounded-2xl p-8 hover:shadow-lg transition-all"
-                >
-                  <Icon className="w-10 h-10 text-accent-600 mb-4" />
-                  <h3 className="text-xl font-bold text-dark-900 mb-3">
-                    {initiative.title}
-                  </h3>
-                  <p className="text-dark-600">{initiative.description}</p>
+                <motion.div key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: idx * 0.08 }} viewport={{ once: true }} className="rounded-2xl border border-white/10 bg-white/5 p-8">
+                  <Icon className="mb-4 h-10 w-10 text-accent-500" />
+                  <h3 className="mb-3 text-xl font-bold text-white">{initiative.title}</h3>
+                  <p className="text-slate-300">{initiative.description}</p>
                 </motion.div>
               )
             })}
           </div>
+        </div>
+      </section>
 
-          {/* Impact Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="bg-dark-900 text-white rounded-2xl p-12 text-center"
-          >
-            <h3 className="text-3xl font-bold mb-8">Our Environmental Impact</h3>
-            <div className="grid md:grid-cols-4 gap-8">
+      <section className="bg-[#050b08] py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }} className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-dark-900 to-[#0b1712] p-12 text-center">
+            <h3 className="mb-8 text-3xl font-bold text-white">Environmental Impact</h3>
+            <div className="grid gap-8 md:grid-cols-4">
               {[
                 { number: '500K', label: 'Tons CO2 Avoided' },
                 { number: '100M', label: 'Liters Produced' },
                 { number: '80%', label: 'Water Saved' },
                 { number: '95%', label: 'Waste Recycled' },
-              ].map((stat, idx) => (
-                <div key={idx}>
-                  <div className="text-4xl font-bold text-accent-400 mb-2">
-                    {stat.number}
-                  </div>
-                  <p className="text-dark-400">{stat.label}</p>
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <div className="mb-2 text-4xl font-bold text-accent-400">{stat.number}</div>
+                  <p className="text-slate-400">{stat.label}</p>
                 </div>
               ))}
             </div>

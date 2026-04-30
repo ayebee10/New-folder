@@ -1,132 +1,89 @@
 import { motion } from 'framer-motion'
-import { Fuel, Zap, Leaf, BarChart3, TrendingUp, Shield, CheckCircle, Droplets, Award } from 'lucide-react'
+import { Award, CheckCircle, Droplets, Fuel, Leaf, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 const products = [
   {
     icon: Fuel,
     name: 'Compressed Bio Gas (CBG / Bio-CNG)',
-    description: 'Purified methane (>97%) for automotive and industrial use',
-    specs: ['Purified methane >97%', 'Automotive & industrial fuel', 'Carbon-neutral process'],
+    description: 'Purified methane for automotive and industrial use.',
+    specs: ['Methane purity above 97%', 'Automotive and industrial fuel', 'Carbon-neutral process'],
   },
   {
     icon: Zap,
-    name: 'Bio-Power (500 kW plant)',
-    description: 'Energy captured from waste biogas for distributed power',
-    specs: ['Captures waste biogas energy', 'Distributed local grid power', 'Renewable energy generation'],
+    name: 'Bio-Power Systems',
+    description: 'Energy captured from waste biogas for distributed power.',
+    specs: ['Captures waste biogas energy', 'Distributed local grid power', 'Renewable generation'],
   },
   {
     icon: Leaf,
-    name: 'Bio-Diesel & By-products',
-    description: 'Derived from multiple feedstocks with circular economy benefits',
-    specs: ['Multiple feedstock sources', 'Circular economy benefits', 'Industrial applications'],
+    name: 'Bio-Diesel and By-products',
+    description: 'Derived from multiple feedstocks with circular-economy benefits.',
+    specs: ['Multiple feedstock sources', 'Industrial applications', 'Residue value recovery'],
   },
 ]
 
 const feedstocks = [
-  { name: 'Agricultural Residues', icon: Leaf },
-  { name: 'Cattle Dung & Manure', icon: Droplets },
-  { name: 'Municipal Solid Waste', icon: Leaf },
-  { name: 'Sugarcane Press Mud', icon: Droplets },
-  { name: 'Sewage & Wastewater Sludge', icon: Droplets },
-]
-
-const applications = [
-  {
-    title: 'Automotive Fuel',
-    description: 'Public transport & private vehicles',
-    icon: Fuel,
-  },
-  {
-    title: 'Industrial Use',
-    description: 'Boilers, generators, heating systems',
-    icon: Zap,
-  },
-  {
-    title: 'Environmental Impact',
-    description: 'CO₂ reduction, clean city initiatives',
-    icon: Leaf,
-  },
+  'Agricultural Residues',
+  'Cattle Dung and Manure',
+  'Municipal Solid Waste',
+  'Sugarcane Press Mud',
+  'Sewage and Wastewater Sludge',
 ]
 
 export default function Products() {
   return (
-    <main className="w-full">
-      {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero pt-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+    <main className="w-full bg-[#050b08] text-white">
+      <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#050b08]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.2),_transparent_34%),linear-gradient(180deg,_#07110d_0%,_#050b08_100%)]" />
+        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center px-4 py-16 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
+            className="max-w-4xl"
           >
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold font-space text-dark-900 mb-6">
-              Products &
-              <span className="text-gradient"> Technology</span>
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.28em] text-sky-200">Products and Technology</p>
+            <h1 className="mb-6 font-space text-5xl font-bold leading-[0.95] text-white sm:text-6xl lg:text-7xl">
+              Renewable fuel systems
+              <span className="block bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                built for scale.
+              </span>
             </h1>
-            <p className="text-xl text-dark-600 max-w-2xl mx-auto mb-6">
-              Innovative Solutions for Renewable Energy
+            <p className="mb-8 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
+              From feedstock handling to purification and dispatch, GANAR builds practical product pathways for cleaner industrial and mobility energy.
             </p>
-            <p className="text-lg text-dark-500 max-w-2xl mx-auto mb-10">
-              From Waste to Energy — Precision Engineered.
-            </p>
-            <div className="flex gap-4 justify-center flex-wrap">
-              <Button variant="glow" size="lg">
-                Explore Products
-              </Button>
-              <Button variant="outline" size="lg">
-                Technology Flow
-              </Button>
+            <div className="flex flex-wrap gap-4">
+              <Button variant="glow" size="lg">Explore Products</Button>
+              <Button variant="outline" size="lg" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white">Technology Flow</Button>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Our Products */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-4">
-              Our Green Energy <span className="text-gradient">Solutions</span>
-            </h2>
+      <section className="bg-[#050b08] py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="mb-16 text-center">
+            <h2 className="font-space text-4xl font-bold text-white sm:text-5xl">Green Energy <span className="text-gradient">Solutions</span></h2>
           </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid gap-8 md:grid-cols-3">
             {products.map((product, idx) => {
               const Icon = product.icon
               return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="group border border-dark-200 bg-dark-50 rounded-2xl p-8 hover:shadow-2xl hover:border-accent-300 transition-all"
-                >
-                  <div className="w-16 h-16 bg-gradient-to-br from-accent-600 to-accent-500 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                    <Icon className="w-8 h-8 text-white" />
+                <motion.div key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: idx * 0.1 }} viewport={{ once: true }} className="rounded-2xl border border-white/10 bg-white/5 p-8">
+                  <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-accent-600 to-accent-500">
+                    <Icon className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-dark-900 mb-3">
-                    {product.name}
-                  </h3>
-                  <p className="text-dark-600 mb-6">{product.description}</p>
+                  <h3 className="mb-3 text-2xl font-bold text-white">{product.name}</h3>
+                  <p className="mb-6 text-slate-300">{product.description}</p>
                   <div className="space-y-3">
-                    {product.specs.map((spec, sidx) => (
-                      <div key={sidx} className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-accent-600 flex-shrink-0 mt-0.5" />
-                        <span className="text-dark-600">{spec}</span>
+                    {product.specs.map((spec) => (
+                      <div key={spec} className="flex items-start gap-2">
+                        <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-accent-500" />
+                        <span className="text-slate-300">{spec}</span>
                       </div>
                     ))}
                   </div>
-                  <Button variant="outline" size="sm" className="mt-6 w-full">
-                    Learn More
-                  </Button>
                 </motion.div>
               )
             })}
@@ -134,184 +91,19 @@ export default function Products() {
         </div>
       </section>
 
-      {/* Technology & Process Overview */}
-      <section className="py-24 bg-accent-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-4">
-              Advanced Technology for <span className="text-gradient">Efficient Energy Conversion</span>
-            </h2>
+      <section className="bg-[#050b08] py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="mb-16 text-center">
+            <h2 className="font-space text-4xl font-bold text-white sm:text-5xl">Conversion <span className="text-gradient">Process</span></h2>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="bg-white rounded-2xl p-12"
-          >
-            <div className="mb-8">
-              <p className="text-lg text-dark-600 mb-6">
-                <strong>Process Flow:</strong> Feedstock Collection → Anaerobic Digestion → Biogas Purification → Compression → CBG Storage → Distribution
-              </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {['Feedstock Collection', 'Anaerobic Digestion', 'Biogas Purification', 'Compression', 'Storage', 'Distribution'].map((step, idx) => (
-                  <div key={idx} className="text-center text-sm font-semibold text-dark-900">
-                    {step}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8 mt-12 pt-8 border-t border-dark-200">
-              <div>
-                <h4 className="font-bold text-dark-900 mb-3">High Purity</h4>
-                <p className="text-dark-600">Methane {'>'} 97%</p>
-              </div>
-              <div>
-                <h4 className="font-bold text-dark-900 mb-3">Environmental</h4>
-                <p className="text-dark-600">Carbon-neutral, low-emission process</p>
-              </div>
-              <div>
-                <h4 className="font-bold text-dark-900 mb-3">National Goals</h4>
-                <p className="text-dark-600">Supports renewable energy targets & Atmanirbhar Bharat</p>
-              </div>
-            </div>
-
-            <div className="text-center mt-8">
-              <Button variant="glow">View Detailed Process Diagram</Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Feedstock Sources */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-4">
-              What Fuels Our <span className="text-gradient">Plants?</span>
-            </h2>
-            <p className="text-lg text-dark-600 max-w-2xl mx-auto">
-              Local sourcing supports rural economy & reduces logistic emissions.
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="rounded-[2rem] border border-white/10 bg-white/5 p-12">
+            <p className="mb-6 text-lg text-slate-300">
+              <strong className="text-white">Process flow:</strong> Feedstock collection to anaerobic digestion, gas purification, compression, storage, and distribution.
             </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {feedstocks.map((feedstock, idx) => {
-              const Icon = feedstock.icon
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="bg-accent-50 rounded-2xl p-6 text-center"
-                >
-                  <div className="w-16 h-16 bg-accent-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                    <Icon className="w-8 h-8 text-accent-600" />
-                  </div>
-                  <p className="font-semibold text-dark-900">{feedstock.name}</p>
-                </motion.div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* R&D & Innovation */}
-      <section className="py-24 bg-dark-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-4">
-              Driving Technology <span className="text-gradient">Forward</span>
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-8 mb-8">
-            {[
-              'Optimisation of methane yield',
-              'Advanced biogas purification techniques',
-              'Automation & SCADA integration for plants',
-              'Process simulations & predictive maintenance'
-            ].map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, x: idx % 2 === 0 ? -20 : 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-xl p-6 flex items-start gap-4"
-              >
-                <Leaf className="w-6 h-6 text-accent-600 flex-shrink-0 mt-1" />
-                <p className="font-semibold text-dark-900">{item}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <p className="text-xl font-semibold text-dark-900 italic">
-              "Engineering today for a cleaner tomorrow."
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Certifications */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-4">
-              Certified <span className="text-gradient">Excellence</span>
-            </h2>
-            <p className="text-lg text-dark-600">
-              All equipment and processes meet international quality standards, ensuring high efficiency and safety.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="bg-accent-50 rounded-2xl p-8"
-          >
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
-              {['ISO 9001', 'EN 14214', 'ISO 29001', 'ISO 15607', 'MSME ZED', 'UN Vendor'].map((cert, idx) => (
-                <div key={idx} className="bg-white rounded-lg p-4">
-                  <Award className="w-8 h-8 text-accent-600 mx-auto mb-2" />
-                  <p className="text-sm font-semibold text-dark-900">{cert}</p>
+            <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+              {['Feedstock Collection', 'Anaerobic Digestion', 'Biogas Purification', 'Compression', 'Storage', 'Distribution'].map((step) => (
+                <div key={step} className="rounded-xl border border-white/10 bg-black/10 p-4 text-center text-sm font-semibold text-slate-200">
+                  {step}
                 </div>
               ))}
             </div>
@@ -319,103 +111,38 @@ export default function Products() {
         </div>
       </section>
 
-      {/* Product Applications */}
-      <section className="py-24 bg-accent-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-4">
-              Where Our Products Make a <span className="text-gradient">Difference</span>
-            </h2>
+      <section className="bg-[#050b08] py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="mb-16 text-center">
+            <h2 className="mb-4 font-space text-4xl font-bold text-white sm:text-5xl">Feedstock <span className="text-gradient">Sources</span></h2>
+            <p className="mx-auto max-w-2xl text-lg text-slate-300">Local sourcing supports rural economies and reduces logistics emissions.</p>
           </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {applications.map((app, idx) => {
-              const Icon = app.icon
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 text-center"
-                >
-                  <div className="w-16 h-16 bg-accent-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                    <Icon className="w-8 h-8 text-accent-600" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-dark-900 mb-3">{app.title}</h3>
-                  <p className="text-dark-600">{app.description}</p>
-                </motion.div>
-              )
-            })}
+          <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-5">
+            {feedstocks.map((feedstock, idx) => (
+              <motion.div key={feedstock} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: idx * 0.08 }} viewport={{ once: true }} className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-accent-400/20 bg-accent-500/10">
+                  <Droplets className="h-8 w-8 text-accent-500" />
+                </div>
+                <p className="font-semibold text-white">{feedstock}</p>
+              </motion.div>
+            ))}
           </div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="text-center mt-12"
-          >
-            <div className="bg-white rounded-2xl p-8 inline-block">
-              <p className="text-xl font-semibold text-dark-900">
-                "CBG and Bio-Power — powering India sustainably."
-              </p>
-            </div>
-          </motion.div>
         </div>
       </section>
 
-      {/* Integrated Solutions */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <h2 className="text-4xl sm:text-5xl font-bold font-space text-dark-900 mb-6">
-              Complete Solutions for Investors & <span className="text-gradient">Communities</span>
-            </h2>
-
-            <div className="grid md:grid-cols-2 gap-8 my-12">
-              {[
-                'End-to-end design, engineering, and commissioning',
-                'Customised plant setup & modular solutions',
-                'Ongoing operational support & training',
-                'Emphasis on maximising yield & profitability'
-              ].map((item, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: idx % 2 === 0 ? -20 : 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="bg-accent-50 rounded-xl p-6 flex items-start gap-4"
-                >
-                  <CheckCircle className="w-6 h-6 text-accent-600 flex-shrink-0 mt-1" />
-                  <p className="font-semibold text-dark-900 text-left">{item}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="flex gap-4 justify-center flex-wrap">
-              <Button variant="glow" size="lg">
-                Request Proposal
-              </Button>
-              <Button variant="outline" size="lg">
-                Partner with Us
-              </Button>
-            </div>
+      <section className="bg-[#050b08] py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="mb-16 text-center">
+            <h2 className="font-space text-4xl font-bold text-white sm:text-5xl">Certified <span className="text-gradient">Excellence</span></h2>
           </motion.div>
+          <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+            {['ISO 9001', 'EN 14214', 'ISO 29001', 'ISO 15607', 'MSME ZED', 'UN Vendor'].map((cert) => (
+              <div key={cert} className="rounded-xl border border-white/10 bg-white/5 p-4 text-center">
+                <Award className="mx-auto mb-2 h-8 w-8 text-accent-500" />
+                <p className="text-sm font-semibold text-white">{cert}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </main>

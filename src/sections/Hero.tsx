@@ -4,10 +4,9 @@ import {
   ArrowRight,
   Factory,
   Leaf,
+  MapPin,
   ShieldCheck,
   Sparkles,
-  TrendingUp,
-  Zap,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
@@ -18,16 +17,16 @@ const floatingElements = [
 ]
 
 const highlights = [
-  { value: '12.5 TPD', label: 'Bio-CBG capacity' },
-  { value: '97%+', label: 'Methane purity target' },
-  { value: 'UPNEDA + GAIL', label: 'Strategic backing' },
+  { value: '12.5 TPD', label: 'Bio-CBG plant capacity' },
+  { value: 'Lalitpur, UP', label: 'Plant location' },
+  { value: 'UPNEDA + GAIL', label: 'Institutional support' },
 ]
 
-const processSteps = [
-  'Feedstock aggregation',
-  'Anaerobic digestion',
-  'Gas purification',
-  'Compression and dispatch',
+const locationPoints = [
+  'Mumbai head office',
+  'Noida office coordination',
+  'Patna registered office',
+  'Lalitpur plant location',
 ]
 
 export default function Hero() {
@@ -91,7 +90,7 @@ export default function Hero() {
         if (p.y < -10) p.y = canvas.height + 10
         if (p.y > canvas.height + 10) p.y = -10
 
-        ctx.fillStyle = `rgba(74, 222, 128, ${p.opacity})`
+        ctx.fillStyle = `rgba(56, 189, 248, ${p.opacity})`
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
         ctx.fill()
@@ -104,7 +103,7 @@ export default function Hero() {
           const dist = Math.sqrt(dx * dx + dy * dy)
 
           if (dist < 140) {
-            ctx.strokeStyle = `rgba(52, 211, 153, ${0.13 * (1 - dist / 140)})`
+            ctx.strokeStyle = `rgba(59, 130, 246, ${0.13 * (1 - dist / 140)})`
             ctx.lineWidth = 0.6
             ctx.beginPath()
             ctx.moveTo(p.x, p.y)
@@ -147,14 +146,14 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#07110d] text-white">
+    <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#050b08] text-white">
       <canvas
         ref={canvasRef}
         className="absolute inset-0 pointer-events-none opacity-70"
       />
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(34,197,94,0.30),_transparent_34%),radial-gradient(circle_at_78%_18%,_rgba(14,165,233,0.18),_transparent_26%),radial-gradient(circle_at_65%_78%,_rgba(16,185,129,0.16),_transparent_22%),linear-gradient(180deg,_#081711_0%,_#07140f_42%,_#040a08_100%)]" />
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-emerald-200/8 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.22),_transparent_34%),radial-gradient(circle_at_78%_18%,_rgba(14,165,233,0.14),_transparent_26%),radial-gradient(circle_at_65%_78%,_rgba(34,197,94,0.08),_transparent_24%),linear-gradient(180deg,_#07110d_0%,_#050b08_48%,_#050b08_100%)]" />
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-sky-200/8 to-transparent" />
 
       {floatingElements.map((elem, idx) => (
         <motion.div
@@ -167,10 +166,10 @@ export default function Hero() {
             top: elem.y,
             background:
               idx === 0
-                ? 'radial-gradient(circle, rgba(34,197,94,0.6), transparent 70%)'
+                ? 'radial-gradient(circle, rgba(56,189,248,0.55), transparent 70%)'
                 : idx === 1
-                  ? 'radial-gradient(circle, rgba(16,185,129,0.42), transparent 70%)'
-                  : 'radial-gradient(circle, rgba(110,231,183,0.34), transparent 70%)',
+                  ? 'radial-gradient(circle, rgba(59,130,246,0.38), transparent 70%)'
+                  : 'radial-gradient(circle, rgba(129,140,248,0.28), transparent 70%)',
           }}
           animate={{
             x: (mousePosition.x - window.innerWidth / 2) * (0.02 * (idx + 1)),
@@ -188,19 +187,19 @@ export default function Hero() {
           className="max-w-3xl"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-400/14 px-4 py-2 text-sm font-semibold text-emerald-100 shadow-[0_0_24px_rgba(34,197,94,0.12)] backdrop-blur-sm">
-              <Sparkles className="h-4 w-4 text-emerald-300" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-sky-300/30 bg-sky-400/14 px-4 py-2 text-sm font-semibold text-sky-100 shadow-[0_0_24px_rgba(56,189,248,0.12)] backdrop-blur-sm">
+              <Sparkles className="h-4 w-4 text-sky-300" />
               Powering the future of clean fuel infrastructure
             </div>
           </motion.div>
 
           <motion.div variants={itemVariants} className="mb-7 space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-emerald-200">
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-sky-200">
               Ganar Biofuel India
             </p>
             <h1 className="font-space text-5xl font-bold leading-[0.95] text-white sm:text-6xl lg:text-7xl">
               Waste-to-energy,
-              <span className="block bg-gradient-to-r from-emerald-300 via-green-400 to-emerald-500 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
                 designed like infrastructure.
               </span>
             </h1>
@@ -216,7 +215,7 @@ export default function Hero() {
             <Button
               variant="glow"
               size="lg"
-              className="group min-w-[220px] bg-emerald-500 text-white hover:bg-emerald-400"
+              className="group min-w-[220px] bg-accent-500 text-white hover:bg-accent-400"
             >
               Explore Our Technology
               <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -224,7 +223,7 @@ export default function Hero() {
             <Button
               variant="outline"
               size="lg"
-              className="min-w-[220px] border-emerald-300/25 bg-emerald-400/10 text-emerald-50 hover:bg-emerald-400/16 hover:text-white"
+              className="min-w-[220px] border-sky-300/25 bg-sky-400/10 text-sky-50 hover:bg-sky-400/16 hover:text-white"
             >
               Learn About CBG
             </Button>
@@ -237,7 +236,7 @@ export default function Hero() {
             {highlights.map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-emerald-300/14 bg-gradient-to-br from-emerald-400/12 to-cyan-400/8 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm"
+                className="rounded-2xl border border-sky-300/14 bg-gradient-to-br from-sky-400/12 to-indigo-400/8 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm"
               >
                 <p className="mb-2 text-2xl font-bold text-white">{item.value}</p>
                 <p className="text-sm leading-6 text-slate-200">{item.label}</p>
@@ -250,7 +249,7 @@ export default function Hero() {
             className="grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-3"
           >
             <div className="flex items-start gap-3">
-              <div className="mt-0.5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-2 text-emerald-300">
+              <div className="mt-0.5 rounded-xl border border-sky-400/20 bg-sky-400/10 p-2 text-sky-300">
                 <Factory className="h-5 w-5" />
               </div>
               <div>
@@ -259,7 +258,7 @@ export default function Hero() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="mt-0.5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-2 text-emerald-300">
+              <div className="mt-0.5 rounded-xl border border-sky-400/20 bg-sky-400/10 p-2 text-sky-300">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
@@ -268,7 +267,7 @@ export default function Hero() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="mt-0.5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-2 text-emerald-300">
+              <div className="mt-0.5 rounded-xl border border-sky-400/20 bg-sky-400/10 p-2 text-sky-300">
                 <Leaf className="h-5 w-5" />
               </div>
               <div>
@@ -285,63 +284,63 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="relative mx-auto w-full max-w-xl"
         >
-          <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-emerald-500/24 via-cyan-400/10 to-transparent blur-2xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-emerald-300/14 bg-[linear-gradient(180deg,rgba(12,24,18,0.94)_0%,rgba(9,18,14,0.92)_100%)] shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl">
-            <div className="border-b border-emerald-300/12 px-6 py-5">
+          <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-sky-500/24 via-indigo-400/10 to-transparent blur-2xl" />
+          <div className="relative overflow-hidden rounded-[2rem] border border-sky-300/14 bg-[linear-gradient(180deg,rgba(10,20,30,0.94)_0%,rgba(8,15,24,0.92)_100%)] shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+            <div className="border-b border-sky-300/12 px-6 py-5">
               <div className="mb-3 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.22em] text-emerald-300/75">
+                  <p className="text-sm font-semibold uppercase tracking-[0.22em] text-sky-300/75">
                     Plant Snapshot
                   </p>
                   <h2 className="mt-2 text-2xl font-bold text-white">Lalitpur Bio-CBG Facility</h2>
                 </div>
-                <div className="rounded-full border border-emerald-300/30 bg-emerald-400/16 px-3 py-1 text-sm font-semibold text-emerald-100">
-                  Active development
+                <div className="rounded-full border border-sky-300/30 bg-sky-400/16 px-3 py-1 text-sm font-semibold text-sky-100">
+                  Uttar Pradesh
                 </div>
               </div>
               <p className="max-w-md text-sm leading-6 text-slate-200">
-                A cleaner front door for the brand, with enough density to feel credible before the visitor even scrolls.
+                A 12.5 TPD Bio-CBG facility positioned as a core part of GANAR&apos;s waste-to-energy rollout.
               </p>
             </div>
 
             <div className="grid gap-6 px-6 py-6 sm:grid-cols-[1.2fr_0.8fr]">
-              <div className="rounded-2xl border border-emerald-300/12 bg-[linear-gradient(180deg,rgba(12,31,22,0.95)_0%,rgba(8,18,14,0.95)_100%)] p-5">
+              <div className="rounded-2xl border border-sky-300/12 bg-[linear-gradient(180deg,rgba(10,26,40,0.95)_0%,rgba(7,16,27,0.95)_100%)] p-5">
                 <div className="mb-5 flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-slate-300">Projected output</p>
-                    <p className="mt-1 text-3xl font-bold text-white">4.5M+ kg</p>
+                    <p className="text-sm text-slate-300">Plant capacity</p>
+                    <p className="mt-1 text-3xl font-bold text-white">12.5 TPD</p>
                   </div>
-                  <div className="rounded-2xl bg-emerald-400/14 p-3 text-emerald-200">
-                    <TrendingUp className="h-6 w-6" />
+                  <div className="rounded-2xl bg-sky-400/14 p-3 text-sky-200">
+                    <Factory className="h-6 w-6" />
                   </div>
                 </div>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-sm text-slate-200">
-                    <span>Feedstock intake</span>
-                    <span>Multi-source organic waste</span>
+                    <span>Head office</span>
+                    <span>Mumbai</span>
                   </div>
                   <div className="h-2 rounded-full bg-white/8">
-                    <div className="h-2 w-[78%] rounded-full bg-gradient-to-r from-emerald-400 to-green-500" />
+                    <div className="h-2 w-full rounded-full bg-gradient-to-r from-sky-400 to-blue-500" />
                   </div>
                   <div className="flex items-center justify-between text-sm text-slate-300">
-                    <span>Commissioning readiness</span>
-                    <span>78%</span>
+                    <span>Operating presence</span>
+                    <span>Mumbai, Noida, Patna</span>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-cyan-300/12 bg-gradient-to-br from-cyan-400/8 to-emerald-400/8 p-5">
+              <div className="rounded-2xl border border-cyan-300/12 bg-gradient-to-br from-cyan-400/8 to-indigo-400/8 p-5">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="rounded-xl border border-cyan-300/20 bg-cyan-400/12 p-2 text-cyan-200">
-                    <Zap className="h-5 w-5" />
+                    <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="font-semibold text-white">Process flow</p>
-                    <p className="text-sm text-slate-300">From residue to usable fuel</p>
+                    <p className="font-semibold text-white">Location network</p>
+                    <p className="text-sm text-slate-300">Administrative and plant presence</p>
                   </div>
                 </div>
                 <div className="space-y-3">
-                  {processSteps.map((step, index) => (
+                  {locationPoints.map((step, index) => (
                     <div
                       key={step}
                       className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/12 px-3 py-3"
@@ -356,17 +355,17 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="grid gap-px border-t border-emerald-300/12 bg-emerald-300/8 sm:grid-cols-3">
+            <div className="grid gap-px border-t border-sky-300/12 bg-sky-300/8 sm:grid-cols-3">
               <div className="bg-[#09120f] px-6 py-5">
-                <p className="text-xs uppercase tracking-[0.2em] text-emerald-200/55">MoU</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-sky-200/55">MoU</p>
                 <p className="mt-2 font-semibold text-white">Government of Uttar Pradesh</p>
               </div>
               <div className="bg-[#09120f] px-6 py-5">
-                <p className="text-xs uppercase tracking-[0.2em] text-emerald-200/55">LoI</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-sky-200/55">LoI</p>
                 <p className="mt-2 font-semibold text-white">GAIL India Limited</p>
               </div>
               <div className="bg-[#09120f] px-6 py-5">
-                <p className="text-xs uppercase tracking-[0.2em] text-emerald-200/55">Focus</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-sky-200/55">Focus</p>
                 <p className="mt-2 font-semibold text-white">Clean mobility fuel</p>
               </div>
             </div>
