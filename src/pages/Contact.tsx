@@ -18,6 +18,7 @@ export default function Contact() {
     company: '',
     message: '',
   })
+  const [submitStatus, setSubmitStatus] = useState('')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -28,7 +29,22 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Form submitted:', formData)
+    const subject = `Website inquiry from ${formData.name}`
+    const body = [
+      'Hello Ganar Biofuel Team,',
+      '',
+      'A website visitor has submitted the following inquiry:',
+      '',
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Company: ${formData.company || 'Not provided'}`,
+      '',
+      'Message:',
+      formData.message,
+    ].join('\n')
+
+    window.location.href = `mailto:info@ganarindustries.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setSubmitStatus('Your email app should open with the message prefilled. Please review it and send.')
     setFormData({ name: '', email: '', company: '', message: '' })
   }
 
@@ -77,8 +93,9 @@ export default function Contact() {
                       type={field.type}
                       name={field.name}
                       value={formData[field.name as keyof typeof formData]}
-                      onChange={handleChange}
-                      className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 focus:border-accent-500 focus:outline-none"
+                    onChange={handleChange}
+                    onFocus={() => setSubmitStatus('')}
+                    className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 focus:border-accent-500 focus:outline-none"
                       placeholder={field.placeholder}
                       required={field.name !== 'company'}
                     />
@@ -90,12 +107,18 @@ export default function Contact() {
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
+                    onFocus={() => setSubmitStatus('')}
                     className="h-32 w-full resize-none rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 focus:border-accent-500 focus:outline-none"
                     placeholder="Tell us about your inquiry..."
                     required
                   />
                 </div>
                 <Button type="submit" variant="glow" size="lg" className="w-full">Send Message</Button>
+                {submitStatus && (
+                  <p className="rounded-xl border border-accent-400/20 bg-accent-500/10 p-4 text-sm text-sky-100">
+                    {submitStatus}
+                  </p>
+                )}
               </form>
             </motion.div>
 
@@ -171,4 +194,3 @@ export default function Contact() {
     </main>
   )
 }
-
