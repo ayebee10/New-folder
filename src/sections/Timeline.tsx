@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ChevronRight } from 'lucide-react'
+import AnimatedBackground from '@/components/AnimatedBackground'
 
 const timelineEvents = [
   {
@@ -32,7 +33,7 @@ const timelineEvents = [
 export default function Timeline() {
   return (
     <section className="relative py-24 overflow-hidden bg-[#050b08] text-white">
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-accent-500/15 rounded-full blur-3xl -translate-y-1/2" />
+      <AnimatedBackground />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
@@ -82,7 +83,7 @@ export default function Timeline() {
                     whileInView={{ scale: [1, 1.2, 1] }}
                     transition={{ duration: 0.6 }}
                     viewport={{ once: true }}
-                    className="w-6 h-6 bg-accent-600 rounded-full border-4 border-[#07100d] shadow-lg flex items-center justify-center"
+                    className="w-6 h-6 bg-accent-600 rounded-full border-4 border-[#050b08] shadow-lg flex items-center justify-center"
                   >
                     <div className="w-3 h-3 bg-accent-400 rounded-full"></div>
                   </motion.div>

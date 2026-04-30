@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { Leaf, Droplets, Zap, Sprout, Trash2, Cpu } from 'lucide-react'
+import { Droplets, Factory, Flame, Gauge, Sprout, Trash2, Zap } from 'lucide-react'
+import AnimatedBackground from '@/components/AnimatedBackground'
 import cngVideo from '../assets/CNG-Electricity.mp4'
 import cngPlantImage from '../assets/CNG Upgradation Technology.jpeg'
 
@@ -34,6 +35,13 @@ const features = [
   },
 ]
 
+const processSteps = [
+  { icon: Trash2, title: 'Residue intake', text: 'Organic waste and agricultural residue enter a controlled digestion chain.' },
+  { icon: Factory, title: 'Anaerobic digestion', text: 'Biogas is generated from feedstock through plant-scale biological processing.' },
+  { icon: Gauge, title: 'Purification', text: 'CO2, moisture, and impurities are removed to lift methane concentration.' },
+  { icon: Flame, title: 'Compressed fuel', text: 'Upgraded Bio-CNG is compressed for mobility and industrial use.' },
+]
+
 export default function BiofuelShowcase() {
   const containerRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
@@ -41,31 +49,59 @@ export default function BiofuelShowcase() {
     offset: ['start end', 'end start'],
   })
 
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [0, 1])
   const y = useTransform(scrollYProgress, [0, 0.5], [50, 0])
 
   return (
-    <section className="relative py-24 overflow-hidden bg-[#050b08] text-white" ref={containerRef}>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.1),_transparent_32%),linear-gradient(180deg,_rgba(5,11,8,1)_0%,_rgba(5,11,8,1)_100%)]" />
+    <section id="cbg" className="relative py-24 overflow-hidden bg-[#050b08] text-white" ref={containerRef}>
+      <AnimatedBackground imageSrc={cngPlantImage} imagePosition="center" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
-          style={{ opacity, y }}
-          className="text-center mb-20"
+          style={{ y }}
+          className="mb-16 grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr]"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold font-space text-white mb-4">
-            What is Compressed Bio Gas <span className="text-gradient">(CBG)?</span>
-          </h2>
-          <p className="text-lg text-slate-300 max-w-3xl mx-auto mb-6">
-            <strong>Clean. Green. Renewable.</strong>
-          </p>
-          <p className="text-base text-slate-400 max-w-3xl mx-auto">
-            Bio-CNG (Compressed Bio Gas) is a purified and upgraded form of biogas with over 97% methane content, making it similar to conventional natural gas. It is produced through anaerobic decomposition of agricultural residues, cattle dung, municipal solid waste, and sewage. Once purified and compressed, Bio-CNG becomes a renewable automotive fuel that reduces carbon emissions and supports a cleaner environment.
-          </p>
+          <div>
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-sky-300">
+              Compressed Bio Gas
+            </p>
+            <h2 className="mb-6 font-space text-4xl font-bold leading-tight text-white sm:text-5xl">
+              Clean fuel made from waste,
+              <span className="block text-gradient">ready for real infrastructure.</span>
+            </h2>
+            <p className="mb-5 text-xl font-semibold leading-8 text-sky-50">
+              Bio-CNG is purified biogas with 99% methane content, upgraded until it can work like conventional natural gas.
+            </p>
+            <p className="text-base font-medium leading-8 text-slate-200">
+              Agricultural residue, cattle dung, municipal organic waste, and sewage are processed through anaerobic digestion, then purified and compressed into a renewable automotive and industrial fuel.
+            </p>
+          </div>
+
+          <div className="relative min-h-[360px] overflow-hidden rounded-[2rem] border border-sky-200/20 bg-white/5 shadow-2xl shadow-black/30">
+            <motion.img
+              src={cngPlantImage}
+              alt="Bio-CNG upgradation plant equipment"
+              className="absolute inset-0 h-full w-full object-cover opacity-100"
+              animate={{ scale: [1, 1.05, 1] }}
+              transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,11,8,0.04),rgba(5,11,8,0.36)),linear-gradient(180deg,rgba(5,11,8,0.02),rgba(5,11,8,0.7))]" />
+            <div className="absolute bottom-0 left-0 right-0 grid gap-px bg-white/10 sm:grid-cols-3">
+              {[
+                ['99%+', 'methane target'],
+                ['12.5 TPD', 'plant capacity'],
+                ['CBG', 'mobility fuel'],
+              ].map(([value, label]) => (
+                <div key={label} className="bg-[#050b08]/82 px-5 py-4 backdrop-blur-md">
+                  <p className="text-2xl font-bold text-white">{value}</p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.18em] text-sky-100/85">{label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </motion.div>
 
         {/* Feature cards grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {features.map((feature, idx) => {
             const Icon = feature.icon
             return (
@@ -75,17 +111,17 @@ export default function BiofuelShowcase() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
                 viewport={{ once: true }}
-                className="group relative"
+                className="group relative h-full"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-accent-500/10 to-accent-400/10 rounded-2xl transform scale-0 group-hover:scale-100 transition-transform duration-500 origin-center"></div>
-                <div className="relative bg-white/5 border border-white/10 rounded-2xl p-8 hover:shadow-2xl hover:border-accent-400/40 transition-all duration-300 backdrop-blur-sm">
+                <div className="relative flex h-full min-h-[270px] flex-col bg-white/5 border border-white/10 rounded-2xl p-8 hover:shadow-2xl hover:border-accent-400/40 transition-all duration-300 backdrop-blur-sm">
                   <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.color} mb-6 flex items-center justify-center`}>
                     <Icon className="w-7 h-7 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-white mb-3">
                     {feature.title}
                   </h3>
-                  <p className="text-slate-400 leading-relaxed">
+                  <p className="text-slate-300 leading-relaxed">
                     {feature.description}
                   </p>
                 </div>
@@ -95,20 +131,35 @@ export default function BiofuelShowcase() {
         </div>
 
         {/* Benefit Statement */}
-        <div className="relative">
-          <div className="h-1 bg-gradient-to-r from-accent-600 via-accent-500 to-transparent rounded-full mb-12"></div>
-          <motion.div
-            style={{ opacity: useTransform(scrollYProgress, [0.3, 0.8], [0, 1]) }}
-            className="text-center"
-          >
-            <h3 className="text-2xl font-bold text-white mb-4">
-              Benefits of Compressed Bio Gas
-            </h3>
-            <p className="text-lg max-w-3xl mx-auto italic font-semibold text-sky-300">
-              "Turning today's waste into tomorrow's energy."
-            </p>
-          </motion.div>
-        </div>
+        <motion.div
+          style={{ opacity: useTransform(scrollYProgress, [0.25, 0.65], [0, 1]) }}
+          className="relative mb-16 overflow-hidden rounded-[2rem] border border-sky-300/15 bg-gradient-to-r from-sky-500/12 via-white/5 to-transparent p-6 backdrop-blur-sm"
+        >
+          <div className="grid gap-4 lg:grid-cols-4">
+            {processSteps.map((step, idx) => {
+              const Icon = step.icon
+              return (
+                <motion.div
+                  key={step.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  viewport={{ once: true }}
+                  className="h-full rounded-2xl border border-white/10 bg-[#050b08]/58 p-5"
+                >
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-300/20 bg-sky-400/10 text-sky-300">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="text-sm font-semibold text-sky-200">0{idx + 1}</span>
+                  </div>
+                  <h3 className="mb-2 text-lg font-bold text-white">{step.title}</h3>
+                  <p className="text-sm leading-6 text-slate-300">{step.text}</p>
+                </motion.div>
+              )
+            })}
+          </div>
+        </motion.div>
 
         {/* Benefits list */}
         <motion.div
@@ -116,7 +167,7 @@ export default function BiofuelShowcase() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-16 grid md:grid-cols-3 gap-8"
+          className="grid md:grid-cols-3 gap-8"
         >
           {[
             {
@@ -134,9 +185,9 @@ export default function BiofuelShowcase() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-gradient-to-br from-sky-500/10 to-white/5 border border-white/10 rounded-xl p-8 text-center hover:shadow-lg transition-shadow"
+              className="flex min-h-[170px] flex-col justify-center bg-gradient-to-br from-sky-500/10 to-white/5 border border-white/10 rounded-xl p-8 text-center hover:shadow-lg transition-shadow"
             >
-              <h4 className="text-2xl font-bold text-accent-700 mb-2">
+              <h4 className="text-3xl font-bold text-sky-300 mb-2">
                 {item.title}
               </h4>
               <p className="text-slate-300">{item.description}</p>
@@ -157,7 +208,7 @@ export default function BiofuelShowcase() {
               controls
               muted
               playsInline
-              className="h-full w-full object-cover"
+              className="h-full min-h-[420px] w-full object-cover"
             />
           </div>
           <div className="grid gap-6">

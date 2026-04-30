@@ -8,7 +8,9 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import AnimatedBackground from '@/components/AnimatedBackground'
+import { buttonVariants } from '@/components/ui/Button'
+import plantImage from '@/assets/CNG Upgradation Technology.jpeg'
 
 const floatingElements = [
   { x: '8%', y: '12%', size: 260 },
@@ -152,7 +154,8 @@ export default function Hero() {
         className="absolute inset-0 pointer-events-none opacity-70"
       />
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.22),_transparent_34%),radial-gradient(circle_at_78%_18%,_rgba(14,165,233,0.14),_transparent_26%),radial-gradient(circle_at_65%_78%,_rgba(34,197,94,0.08),_transparent_24%),linear-gradient(180deg,_#07110d_0%,_#050b08_48%,_#050b08_100%)]" />
+      <AnimatedBackground imageSrc={plantImage} imagePosition="right center" intensity="medium" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.18),_transparent_34%),radial-gradient(circle_at_78%_18%,_rgba(14,165,233,0.1),_transparent_26%),linear-gradient(180deg,_rgba(7,17,13,0.74)_0%,_rgba(5,11,8,0.92)_48%,_#050b08_100%)]" />
       <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-sky-200/8 to-transparent" />
 
       {floatingElements.map((elem, idx) => (
@@ -212,21 +215,27 @@ export default function Hero() {
             variants={itemVariants}
             className="mb-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap"
           >
-            <Button
-              variant="glow"
-              size="lg"
-              className="group min-w-[220px] bg-accent-500 text-white hover:bg-accent-400"
+            <a
+              href="#technology"
+              className={buttonVariants({
+                variant: 'glow',
+                size: 'lg',
+                className: 'group min-w-[220px] bg-accent-500 text-white hover:bg-accent-400',
+              })}
             >
               Explore Our Technology
               <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="min-w-[220px] border-sky-300/25 bg-sky-400/10 text-sky-50 hover:bg-sky-400/16 hover:text-white"
+            </a>
+            <a
+              href="#cbg"
+              className={buttonVariants({
+                variant: 'outline',
+                size: 'lg',
+                className: 'min-w-[220px] border-sky-300/25 bg-sky-400/10 text-sky-50 hover:border-sky-300/45 hover:bg-sky-400/20 hover:text-white',
+              })}
             >
               Learn About CBG
-            </Button>
+            </a>
           </motion.div>
 
           <motion.div

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Star, Quote } from 'lucide-react'
+import AnimatedBackground from '@/components/AnimatedBackground'
 
 const testimonials = [
   {
@@ -35,11 +36,7 @@ const testimonials = [
 export default function Testimonials() {
   return (
     <section className="relative py-24 overflow-hidden bg-[#050b08] text-white">
-      {/* Background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/2 left-0 w-96 h-96 bg-accent-600 rounded-full mix-blend-multiply filter blur-3xl opacity-15 -translate-x-1/2"></div>
-        <div className="absolute top-1/4 right-0 w-96 h-96 bg-accent-500 rounded-full mix-blend-multiply filter blur-3xl opacity-15"></div>
-      </div>
+      <AnimatedBackground />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}

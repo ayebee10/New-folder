@@ -1,7 +1,15 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone, type LucideIcon } from 'lucide-react'
+import AnimatedBackground from '@/components/AnimatedBackground'
 import { Button } from '@/components/ui/Button'
+
+type ContactInfo = {
+  icon: LucideIcon
+  label: string
+  value: string
+  href?: string
+}
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -24,17 +32,18 @@ export default function Contact() {
     setFormData({ name: '', email: '', company: '', message: '' })
   }
 
-  const contactInfo = [
+  const contactInfo: ContactInfo[] = [
     { icon: Mail, label: 'Email', value: 'info@ganarindustries.in', href: 'mailto:info@ganarindustries.in' },
     { icon: Phone, label: 'Phone', value: '+91 7209105314', href: 'tel:+917209105314' },
-    { icon: MapPin, label: 'Location', value: 'Mumbai, Noida, Patna', href: '#' },
-    { icon: Clock, label: 'Hours', value: '9 AM - 6 PM IST', href: '#' },
+    { icon: MapPin, label: 'Location', value: 'Mumbai, Noida, Patna' },
+    { icon: Clock, label: 'Hours', value: '9 AM - 6 PM IST' },
   ]
 
   return (
     <main className="w-full bg-[#050b08] text-white">
       <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#050b08]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.2),_transparent_34%),linear-gradient(180deg,_#07110d_0%,_#050b08_100%)]" />
+        <AnimatedBackground intensity="medium" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.14),_transparent_34%),linear-gradient(180deg,_rgba(7,17,13,0.52)_0%,_#050b08_100%)]" />
         <div className="relative z-10 mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center px-4 py-16 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-4xl">
             <p className="mb-5 text-sm font-semibold uppercase tracking-[0.28em] text-sky-200">Contact</p>
@@ -100,7 +109,19 @@ export default function Contact() {
               <div className="space-y-6">
                 {contactInfo.map((info, idx) => {
                   const Icon = info.icon
-                  return (
+                  const content = (
+                    <>
+                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border border-accent-400/20 bg-accent-500/10">
+                        <Icon className="h-6 w-6 text-accent-500" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-white">{info.label}</h4>
+                        <p className="text-slate-300">{info.value}</p>
+                      </div>
+                    </>
+                  )
+
+                  return info.href ? (
                     <motion.a
                       key={idx}
                       href={info.href}
@@ -110,14 +131,19 @@ export default function Contact() {
                       viewport={{ once: true }}
                       className="flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-accent-400/30"
                     >
-                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border border-accent-400/20 bg-accent-500/10">
-                        <Icon className="h-6 w-6 text-accent-500" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-white">{info.label}</h4>
-                        <p className="text-slate-300">{info.value}</p>
-                      </div>
+                      {content}
                     </motion.a>
+                  ) : (
+                    <motion.div
+                      key={idx}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6, delay: idx * 0.08 }}
+                      viewport={{ once: true }}
+                      className="flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-6"
+                    >
+                      {content}
+                    </motion.div>
                   )
                 })}
               </div>
@@ -127,15 +153,15 @@ export default function Contact() {
                   <p><strong className="text-white">Head office:</strong> Mumbai</p>
                   <p><strong className="text-white">Offices:</strong> Mumbai, Noida, Patna</p>
                   <p><strong className="text-white">Plant location:</strong> Lalitpur, Uttar Pradesh</p>
-                  <p><strong className="text-white">Coordinates:</strong> 24°37'37.2"N 78°43'40.2"E</p>
-                  <a
-                    href="https://www.google.com/maps?q=24.627,78.727833"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-block pt-2 text-accent-400 hover:text-accent-300"
-                  >
-                    Open plant location in Google Maps
-                  </a>
+                  <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-black/20">
+                    <iframe
+                      title="Ganar Biofuel Lalitpur plant location map"
+                      src="https://www.google.com/maps?q=24.627,78.727833&z=15&output=embed"
+                      className="h-80 w-full"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -145,3 +171,4 @@ export default function Contact() {
     </main>
   )
 }
+

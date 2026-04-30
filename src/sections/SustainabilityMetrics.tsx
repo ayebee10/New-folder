@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { TrendingUp, Leaf, Droplets, ZapOff } from 'lucide-react'
+import AnimatedBackground from '@/components/AnimatedBackground'
 
 interface CounterProps {
   end: number
@@ -47,8 +48,7 @@ const metrics = [
 export default function SustainabilityMetrics() {
   return (
     <section className="relative py-24 overflow-hidden bg-[#050b08] text-white">
-      {/* Background decoration */}
-      <div className="absolute left-0 bottom-0 w-96 h-96 bg-accent-600 rounded-full filter blur-3xl opacity-20 -translate-x-1/2 translate-y-1/2"></div>
+      <AnimatedBackground />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -160,7 +160,7 @@ export default function SustainabilityMetrics() {
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="bg-gradient-to-br from-dark-900 to-dark-800 border border-dark-700 rounded-3xl p-8 h-96 flex items-center justify-center"
+            <div className="bg-gradient-to-br from-white/8 to-white/5 border border-white/10 rounded-3xl p-8 h-96 flex items-center justify-center backdrop-blur-sm"
             >
               <div className="text-center">
                 <div className="w-32 h-32 bg-gradient-to-br from-accent-600 to-accent-400 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-accent-600/30">
@@ -172,7 +172,7 @@ export default function SustainabilityMetrics() {
                 <p className="text-white font-semibold text-lg">
                   Ganar Sustainability Score
                 </p>
-                <p className="text-dark-400 text-sm mt-2">
+                <p className="text-slate-400 text-sm mt-2">
                   Rated among top 5% green energy companies globally
                 </p>
               </div>

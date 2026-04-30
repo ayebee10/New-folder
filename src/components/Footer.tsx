@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import AnimatedBackground from '@/components/AnimatedBackground'
 import logoImage from '../assets/logo.jpeg'
 
 const quickLinks = [
@@ -14,9 +15,8 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-dark-900 text-white">
-      <div className="absolute left-0 top-0 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-600/10 blur-3xl" />
-      <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-accent-400/10 blur-3xl" />
+    <footer className="relative overflow-hidden bg-[#050b08] text-white">
+      <AnimatedBackground />
 
       <div className="relative max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr_1fr]">
@@ -30,12 +30,11 @@ export default function Footer() {
                 <img src={logoImage} alt="Ganar logo" className="h-10 w-10 rounded-lg object-cover" />
               </div>
               <div>
-                <h3 className="font-space text-lg font-bold">GANAR BIOFUELS</h3>
-                <p className="text-sm text-dark-400">Clean Energy</p>
+                <h3 className="font-sora text-lg font-semibold">Ganar Biofuel</h3>
               </div>
             </Link>
-            <p className="max-w-md text-sm leading-7 text-dark-400">
-              GANAR Biofuels is focused on waste-to-energy systems, Bio-CBG infrastructure, and cleaner industrial growth rooted in practical project execution.
+            <p className="max-w-md text-sm leading-7 text-slate-400">
+              GANAR Biofuel is focused on waste-to-energy systems, Bio-CBG infrastructure, and cleaner industrial growth rooted in practical project execution.
             </p>
           </motion.div>
 
@@ -48,7 +47,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <Link to={link.href} className="text-sm text-dark-400 transition-colors hover:text-accent-400">
+                  <Link to={link.href} className="text-sm text-slate-400 transition-colors hover:text-accent-400">
                     {link.label}
                   </Link>
                 </li>
@@ -62,7 +61,7 @@ export default function Footer() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-accent-400">Contact</h4>
-            <div className="space-y-4 text-sm text-dark-400">
+            <div className="space-y-4 text-sm text-slate-400">
               <div className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 text-accent-500" />
                 <a href="mailto:info@ganarindustries.in" className="hover:text-accent-400">
@@ -83,8 +82,8 @@ export default function Footer() {
           </motion.div>
         </div>
 
-        <div className="mt-12 border-t border-dark-700 pt-8">
-          <p className="text-sm text-dark-400">
+        <div className="mt-12 border-t border-white/10 pt-8">
+          <p className="text-sm text-slate-400">
             © 2024 Ganar Biofuel India Pvt. Ltd. All rights reserved.
           </p>
         </div>

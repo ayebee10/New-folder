@@ -1,13 +1,14 @@
 import { motion } from 'framer-motion'
 import { Award, CheckCircle, Droplets, Fuel, Leaf, Zap } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import AnimatedBackground from '@/components/AnimatedBackground'
+import { buttonVariants } from '@/components/ui/Button'
 
 const products = [
   {
     icon: Fuel,
     name: 'Compressed Bio Gas (CBG / Bio-CNG)',
     description: 'Purified methane for automotive and industrial use.',
-    specs: ['Methane purity above 97%', 'Automotive and industrial fuel', 'Carbon-neutral process'],
+    specs: ['Methane purity above 99%', 'Automotive and industrial fuel', 'Carbon-neutral process'],
   },
   {
     icon: Zap,
@@ -35,7 +36,8 @@ export default function Products() {
   return (
     <main className="w-full bg-[#050b08] text-white">
       <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#050b08]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.2),_transparent_34%),linear-gradient(180deg,_#07110d_0%,_#050b08_100%)]" />
+        <AnimatedBackground intensity="medium" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.14),_transparent_34%),linear-gradient(180deg,_rgba(7,17,13,0.52)_0%,_#050b08_100%)]" />
         <div className="relative z-10 mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center px-4 py-16 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -54,14 +56,23 @@ export default function Products() {
               From feedstock handling to purification and dispatch, GANAR builds practical product pathways for cleaner industrial and mobility energy.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button variant="glow" size="lg">Explore Products</Button>
-              <Button variant="outline" size="lg" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white">Technology Flow</Button>
+              <a href="#products-list" className={buttonVariants({ variant: 'glow', size: 'lg' })}>Explore Products</a>
+              <a
+                href="#process"
+                className={buttonVariants({
+                  variant: 'outline',
+                  size: 'lg',
+                  className: 'border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white',
+                })}
+              >
+                Technology Flow
+              </a>
             </div>
           </motion.div>
         </div>
       </section>
 
-      <section className="bg-[#050b08] py-24">
+      <section id="products-list" className="bg-[#050b08] py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="mb-16 text-center">
             <h2 className="font-space text-4xl font-bold text-white sm:text-5xl">Green Energy <span className="text-gradient">Solutions</span></h2>
@@ -91,7 +102,7 @@ export default function Products() {
         </div>
       </section>
 
-      <section className="bg-[#050b08] py-24">
+      <section id="process" className="bg-[#050b08] py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="mb-16 text-center">
             <h2 className="font-space text-4xl font-bold text-white sm:text-5xl">Conversion <span className="text-gradient">Process</span></h2>

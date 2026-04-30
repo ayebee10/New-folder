@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Droplets, Globe, Leaf, Recycle, Wind, Zap } from 'lucide-react'
+import AnimatedBackground from '@/components/AnimatedBackground'
 
 const initiatives = [
   { icon: Leaf, title: 'Carbon-Conscious Operations', description: 'Lower-emission systems built into production planning.' },
@@ -14,7 +15,8 @@ export default function Sustainability() {
   return (
     <main className="w-full bg-[#050b08] text-white">
       <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#050b08]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.2),_transparent_34%),linear-gradient(180deg,_#07110d_0%,_#050b08_100%)]" />
+        <AnimatedBackground intensity="medium" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.14),_transparent_34%),linear-gradient(180deg,_rgba(7,17,13,0.52)_0%,_#050b08_100%)]" />
         <div className="relative z-10 mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center px-4 py-16 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-4xl">
             <p className="mb-5 text-sm font-semibold uppercase tracking-[0.28em] text-sky-200">Sustainability</p>
@@ -53,7 +55,7 @@ export default function Sustainability() {
 
       <section className="bg-[#050b08] py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }} className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-dark-900 to-[#0b1712] p-12 text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }} className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/8 to-white/5 p-12 text-center backdrop-blur-sm">
             <h3 className="mb-8 text-3xl font-bold text-white">Environmental Impact</h3>
             <div className="grid gap-8 md:grid-cols-4">
               {[

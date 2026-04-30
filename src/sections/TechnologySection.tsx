@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import { Layers, Cpu, Gauge, Shield, Zap, BarChart3 } from 'lucide-react'
+import AnimatedBackground from '@/components/AnimatedBackground'
+import plantImage from '@/assets/CNG Upgradated Technology.jpeg'
 
 const techFeatures = [
   {
@@ -36,12 +38,8 @@ const techFeatures = [
 
 export default function TechnologySection() {
   return (
-    <section className="relative py-24 overflow-hidden bg-dark-900 text-white">
-      {/* Gradient background */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 right-0 w-96 h-96 bg-accent-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
-      </div>
+    <section id="technology" className="relative py-24 overflow-hidden bg-[#050b08] text-white">
+      <AnimatedBackground imageSrc={plantImage} imagePosition="left center" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -55,9 +53,39 @@ export default function TechnologySection() {
           <h2 className="text-4xl sm:text-5xl font-bold font-space mb-4">
             Next-Gen Technology
           </h2>
-          <p className="text-lg text-dark-400 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
             Ganar leverages cutting-edge technology to deliver the world's most advanced biofuel production systems.
           </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          viewport={{ once: true }}
+          className="mb-20 grid overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-sm lg:grid-cols-[1.08fr_0.92fr]"
+        >
+          <div className="relative min-h-[340px]">
+            <motion.img
+              src={plantImage}
+              alt="Bio-CNG upgradation technology equipment"
+              className="absolute inset-0 h-full w-full object-cover"
+              animate={{ scale: [1, 1.045, 1] }}
+              transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,11,8,0.12),rgba(5,11,8,0.78))]" />
+          </div>
+          <div className="flex flex-col justify-center p-8 lg:p-10">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-sky-300">
+              Plant intelligence
+            </p>
+            <h3 className="mb-4 text-3xl font-bold text-white">
+              Built around purification, monitoring, and reliable dispatch.
+            </h3>
+            <p className="leading-8 text-slate-300">
+              The technology layer connects filtration, sensors, controls, and quality checks so Bio-CNG production can be tracked as an industrial system, not a black box.
+            </p>
+          </div>
         </motion.div>
 
         {/* Tech features grid */}
@@ -71,13 +99,13 @@ export default function TechnologySection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
                 viewport={{ once: true }}
-                className="group relative"
+                className="group relative h-full"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-accent-600/20 to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur"></div>
-                <div className="relative bg-dark-800 border border-dark-700 rounded-xl p-8 hover:border-accent-500 transition-all duration-300 hover:shadow-xl hover:shadow-accent-600/20">
+                <div className="relative flex h-full min-h-[230px] flex-col bg-white/5 border border-white/10 rounded-xl p-8 backdrop-blur-sm hover:border-accent-500 transition-all duration-300 hover:shadow-xl hover:shadow-accent-600/20">
                   <Icon className="w-10 h-10 text-accent-500 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
-                  <p className="text-dark-400 leading-relaxed">{feature.description}</p>
+                  <p className="text-slate-400 leading-relaxed">{feature.description}</p>
                 </div>
               </motion.div>
             )
@@ -90,7 +118,7 @@ export default function TechnologySection() {
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-accent-600/20 via-accent-500/10 to-transparent border border-accent-600/30 rounded-2xl p-12 text-center hover:border-accent-500/50 transition-colors"
+          className="bg-gradient-to-r from-accent-600/16 via-accent-500/10 to-white/5 border border-accent-600/30 rounded-2xl p-12 text-center backdrop-blur-sm hover:border-accent-500/50 transition-colors"
         >
           <h3 className="text-3xl font-bold mb-4">
             Industry-Leading Performance
@@ -98,15 +126,15 @@ export default function TechnologySection() {
           <div className="grid grid-cols-3 gap-8 mt-12">
             <div>
               <div className="text-4xl font-bold text-accent-400 mb-2">98.5%</div>
-              <p className="text-dark-400">Production Efficiency</p>
+              <p className="text-slate-400">Production Efficiency</p>
             </div>
             <div>
               <div className="text-4xl font-bold text-accent-400 mb-2">99.8%</div>
-              <p className="text-dark-400">Fuel Purity</p>
+              <p className="text-slate-400">Fuel Purity</p>
             </div>
             <div>
               <div className="text-4xl font-bold text-accent-400 mb-2">45%</div>
-              <p className="text-dark-400">Lower Emissions</p>
+              <p className="text-slate-400">Lower Emissions</p>
             </div>
           </div>
         </motion.div>

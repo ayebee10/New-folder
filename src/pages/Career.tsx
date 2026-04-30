@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Briefcase, Mail, MapPin, Phone } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import AnimatedBackground from '@/components/AnimatedBackground'
+import { buttonVariants } from '@/components/ui/Button'
 
 const roles = [
   'Plant Operations and Maintenance',
@@ -12,7 +13,8 @@ export default function Career() {
   return (
     <main className="w-full bg-[#050b08] text-white">
       <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#050b08]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.2),_transparent_34%),linear-gradient(180deg,_#07110d_0%,_#050b08_100%)]" />
+        <AnimatedBackground intensity="medium" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.14),_transparent_34%),linear-gradient(180deg,_rgba(7,17,13,0.52)_0%,_#050b08_100%)]" />
         <div className="relative z-10 mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center px-4 py-16 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -83,10 +85,8 @@ export default function Career() {
               </div>
             </div>
             <div className="mt-8">
-              <a href="mailto:info@ganarindustries.in">
-                <Button variant="glow" size="lg">
-                  Email Your Profile
-                </Button>
+              <a href="mailto:info@ganarindustries.in" className={buttonVariants({ variant: 'glow', size: 'lg' })}>
+                Email Your Profile
               </a>
             </div>
           </motion.div>

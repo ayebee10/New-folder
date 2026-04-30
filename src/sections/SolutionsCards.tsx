@@ -1,6 +1,9 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Fuel, Zap, Leaf, Container } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import AnimatedBackground from '@/components/AnimatedBackground'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
+import { buttonVariants } from '@/components/ui/Button'
 
 const solutions = [
   {
@@ -55,8 +58,7 @@ export default function SolutionsCards() {
 
   return (
     <section className="relative py-24 overflow-hidden bg-[#050b08] text-white">
-      {/* Background elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent-500 rounded-full filter blur-3xl opacity-15 -translate-y-1/2"></div>
+      <AnimatedBackground />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -110,13 +112,6 @@ export default function SolutionsCards() {
                         </li>
                       ))}
                     </ul>
-                    <motion.button
-                      whileHover={{ x: 4 }}
-                      className="flex items-center gap-2 text-accent-600 font-semibold text-sm pt-2 group/btn"
-                    >
-                      Learn More
-                      <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                    </motion.button>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -135,10 +130,17 @@ export default function SolutionsCards() {
           <p className="text-slate-400 mb-6">
             Need a custom solution?
           </p>
-          <button className="inline-flex items-center gap-2 px-8 py-4 bg-accent-500 text-white rounded-lg hover:bg-accent-400 font-semibold transition-colors group">
+          <Link
+            to="/contact"
+            className={buttonVariants({
+              variant: 'glow',
+              size: 'lg',
+              className: 'group bg-accent-500 text-white hover:bg-accent-400',
+            })}
+          >
             Get Custom Quote
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </Link>
         </motion.div>
       </div>
     </section>

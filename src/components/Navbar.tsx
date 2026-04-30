@@ -42,26 +42,23 @@ export default function Navbar() {
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-6 h-20">
+        <div className="relative w-full px-4 sm:px-6 lg:px-8">
+          <div className="flex h-20 items-center justify-between gap-6">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3 group md:min-w-[260px]">
+            <Link to="/" className="z-10 flex shrink-0 items-center gap-3 group lg:absolute lg:left-8">
               <div className="relative rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-dark-100 transition-transform duration-300 group-hover:scale-[1.02]">
-                <img src={logoImage} alt="Ganar logo" className="h-10 w-10 rounded-lg object-cover" />
+                <img src={logoImage} alt="Ganar logo" className="h-11 w-11 rounded-lg object-cover" />
               </div>
               <div className="hidden sm:block text-left">
-                <h1 className="text-base font-bold font-space tracking-[0.08em] leading-none text-dark-900">
-                  GANAR BIOFUELS
+                <h1 className="font-sora text-xl font-semibold leading-none text-dark-900">
+                  Ganar Biofuel
                 </h1>
-                <p className="mt-1 text-xs font-medium tracking-[0.04em] text-dark-500">
-                  Clean Energy
-                </p>
               </div>
             </Link>
 
             {/* Desktop Menu */}
             <div
-              className="hidden md:flex flex-1 items-center justify-center gap-1"
+              className="hidden lg:flex flex-1 items-center justify-center gap-1"
             >
               {navItems.map((item) => {
                 const isActive = location.pathname === item.href
@@ -95,12 +92,10 @@ export default function Navbar() {
               })}
             </div>
 
-            <div className="hidden md:block md:min-w-[220px]" />
-
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-2 rounded-lg transition-colors hover:bg-dark-100"
+              className="lg:hidden p-2 rounded-lg transition-colors hover:bg-dark-100"
               aria-label="Toggle menu"
             >
               {isOpen ? (
@@ -117,7 +112,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed top-20 left-0 right-0 z-30 md:hidden border-b shadow-lg bg-white border-dark-100"
+            className="fixed top-20 left-0 right-0 z-30 lg:hidden border-b shadow-lg bg-white border-dark-100"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}

@@ -8,7 +8,9 @@ import {
   Shield,
   Users,
 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Link } from 'react-router-dom'
+import AnimatedBackground from '@/components/AnimatedBackground'
+import { buttonVariants } from '@/components/ui/Button'
 
 export default function About() {
   const expertise = [
@@ -74,7 +76,8 @@ export default function About() {
   return (
     <main className="w-full bg-[#050b08] text-white">
       <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#050b08]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.2),_transparent_34%),radial-gradient(circle_at_80%_20%,_rgba(14,165,233,0.12),_transparent_24%),linear-gradient(180deg,_#07110d_0%,_#050b08_100%)]" />
+        <AnimatedBackground intensity="medium" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.14),_transparent_34%),radial-gradient(circle_at_80%_20%,_rgba(14,165,233,0.09),_transparent_24%),linear-gradient(180deg,_rgba(7,17,13,0.52)_0%,_#050b08_100%)]" />
         <div className="relative z-10 mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center px-4 py-16 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -98,22 +101,25 @@ export default function About() {
               GANAR Biofuel is a green energy company focused on turning agricultural and organic waste into high-value fuel infrastructure for a cleaner and more self-reliant India.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button variant="glow" size="lg">
+              <a href="#journey" className={buttonVariants({ variant: 'glow', size: 'lg' })}>
                 Explore Our Journey
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+              </a>
+              <a
+                href="#leadership"
+                className={buttonVariants({
+                  variant: 'outline',
+                  size: 'lg',
+                  className: 'border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white',
+                })}
               >
                 Meet Our Team
-              </Button>
+              </a>
             </div>
           </motion.div>
         </div>
       </section>
 
-      <section className="bg-[#050b08] py-24">
+      <section id="leadership" className="bg-[#050b08] py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -147,7 +153,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-[#050b08] py-24">
+      <section id="journey" className="bg-[#050b08] py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -336,16 +342,19 @@ export default function About() {
               Through collaboration and research, we aim to contribute meaningfully to India&apos;s long-term net-zero goals.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Button variant="glow" size="lg">
+              <Link to="/products" className={buttonVariants({ variant: 'glow', size: 'lg' })}>
                 Explore Projects
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+              </Link>
+              <Link
+                to="/contact"
+                className={buttonVariants({
+                  variant: 'outline',
+                  size: 'lg',
+                  className: 'border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white',
+                })}
               >
                 Join as Partner
-              </Button>
+              </Link>
             </div>
           </motion.div>
         </div>
