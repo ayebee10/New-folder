@@ -38,6 +38,8 @@ export default function About() {
     'ISO 15607:2016',
     'MSME ZED Certified',
     'Authorised Vendor - United Nations (UNGM #934900)',
+    'Ministry of Petroleum and Natural Gas, Register.',
+    'Start-up India Certificate',
   ]
 
   const team = [
@@ -144,7 +146,7 @@ export default function About() {
               With its registered office in Patna, central office at Noida, and corporate base in Mumbai, GANAR is building as an emerging leader in compressed bio-gas production.
             </p>
             <p className="mb-6 text-lg leading-8 text-slate-300">
-              We operate under an MoU with UPNEDA and a Letter of Intent from GAIL India Ltd., contributing to India&apos;s energy transition and Atmanirbhar Bharat mission.
+              We operate under an MoU with Government of Uttar Pradesh and a Letter of Intent from GAIL India Ltd., contributing to India&apos;s energy transition and Atmanirbhar Bharat mission.
             </p>
             <blockquote className="border-l-4 border-accent-500 pl-6 text-xl font-semibold italic text-sky-200">
               We turn waste into wealth while building the systems that make clean energy practical.

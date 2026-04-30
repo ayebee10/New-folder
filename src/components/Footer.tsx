@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AnimatedBackground from '@/components/AnimatedBackground'
-import logoImage from '../assets/logo.jpeg'
+import logoImage from '../assets/logo.png'
 
 const quickLinks = [
   { label: 'Home', href: '/' },

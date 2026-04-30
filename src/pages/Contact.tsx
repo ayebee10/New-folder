@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Clock, Mail, MapPin, Phone, type LucideIcon } from 'lucide-react'
 import AnimatedBackground from '@/components/AnimatedBackground'
 import { Button } from '@/components/ui/Button'
+import emailjs from '@emailjs/browser'
 
 type ContactInfo = {
   icon: LucideIcon
@@ -19,6 +20,10 @@ export default function Contact() {
     message: '',
   })
   const [submitStatus, setSubmitStatus] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // Initialize EmailJS (you'll need to add your public key)
+  // emailjs.init('YOUR_PUBLIC_KEY')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -27,25 +32,38 @@ export default function Contact() {
     })
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const subject = `Website inquiry from ${formData.name}`
-    const body = [
-      'Hello Ganar Biofuel Team,',
-      '',
-      'A website visitor has submitted the following inquiry:',
-      '',
-      `Name: ${formData.name}`,
-      `Email: ${formData.email}`,
-      `Company: ${formData.company || 'Not provided'}`,
-      '',
-      'Message:',
-      formData.message,
-    ].join('\n')
+    setIsSubmitting(true)
+    setSubmitStatus('')
 
-    window.location.href = `mailto:info@ganarindustries.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSubmitStatus('Your email app should open with the message prefilled. Please review it and send.')
-    setFormData({ name: '', email: '', company: '', message: '' })
+    try {
+      // Replace these with your actual EmailJS service and template IDs
+      const result = await emailjs.send(
+        'service_areqltn', // Your EmailJS service ID
+        'template_59zgpni', // Your EmailJS template ID
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          company: formData.company || 'Not provided',
+          message: formData.message,
+          to_email: 'info@ganarindustries.in',
+        },
+        'awnotmzCkiGrqivEy' // Your EmailJS public key
+      )
+
+      if (result.status === 200) {
+        setSubmitStatus('Message sent successfully! We\'ll get back to you soon.')
+        setFormData({ name: '', email: '', company: '', message: '' })
+      } else {
+        setSubmitStatus('Failed to send message. Please try again or contact us directly.')
+      }
+    } catch (error) {
+      console.error('EmailJS error:', error)
+      setSubmitStatus('Failed to send message. Please try again or contact us directly.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const contactInfo: ContactInfo[] = [
@@ -93,9 +111,9 @@ export default function Contact() {
                       type={field.type}
                       name={field.name}
                       value={formData[field.name as keyof typeof formData]}
-                    onChange={handleChange}
-                    onFocus={() => setSubmitStatus('')}
-                    className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 focus:border-accent-500 focus:outline-none"
+                      onChange={handleChange}
+                      onFocus={() => setSubmitStatus('')}
+                      className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 focus:border-accent-500 focus:outline-none"
                       placeholder={field.placeholder}
                       required={field.name !== 'company'}
                     />
@@ -113,7 +131,15 @@ export default function Contact() {
                     required
                   />
                 </div>
-                <Button type="submit" variant="glow" size="lg" className="w-full">Send Message</Button>
+                <Button 
+                  type="submit" 
+                  variant="glow" 
+                  size="lg" 
+                  className="w-full"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                </Button>
                 {submitStatus && (
                   <p className="rounded-xl border border-accent-400/20 bg-accent-500/10 p-4 text-sm text-sky-100">
                     {submitStatus}

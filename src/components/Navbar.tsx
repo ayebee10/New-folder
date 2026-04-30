@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '../utils/cn'
-import logoImage from '../assets/logo.jpeg'
+import logoImage from '../assets/logo.png'
 
 const navItems = [
   { label: 'Home', href: '/' },

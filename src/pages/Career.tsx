@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
@@ -13,6 +14,7 @@ import {
   Users,
 } from 'lucide-react'
 import AnimatedBackground from '@/components/AnimatedBackground'
+import JobApplicationForm from '@/components/JobApplicationForm'
 import { buttonVariants } from '@/components/ui/Button'
 
 const workHighlights = [
@@ -180,26 +182,19 @@ const benefits = [
   'Team celebrations and recognition programs',
 ]
 
-function mailtoForRole(role?: string) {
-  const subject = role ? `Application for ${role}` : 'Career application'
-  const body = [
-    'Hello Ganar Biofuel HR Team,',
-    '',
-    role ? `I would like to apply for the role of ${role}.` : 'I would like to apply for a suitable role.',
-    '',
-    'Name:',
-    'Phone:',
-    'Current location:',
-    'Total experience:',
-    'Brief note:',
-    '',
-    'I will attach my resume to this email.',
-  ].join('\n')
-
-  return `mailto:careers@ganarindustries.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-}
-
 export default function Career() {
+  const [applicationModal, setApplicationModal] = useState<{
+    isOpen: boolean
+    role?: string
+  }>({ isOpen: false })
+
+  const openApplicationForm = (role?: string) => {
+    setApplicationModal({ isOpen: true, role })
+  }
+
+  const closeApplicationForm = () => {
+    setApplicationModal({ isOpen: false })
+  }
   return (
     <main className="w-full bg-[#050b08] text-white">
       <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#050b08]">
@@ -228,16 +223,16 @@ export default function Career() {
               <a href="#open-roles" className={buttonVariants({ variant: 'glow', size: 'lg' })}>
                 Explore Open Roles
               </a>
-              <a
-                href={mailtoForRole()}
+              <button
+                onClick={() => openApplicationForm()}
                 className={buttonVariants({
                   variant: 'outline',
                   size: 'lg',
                   className: 'border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white',
                 })}
               >
-                Email Your Resume
-              </a>
+                Apply Online
+              </button>
             </div>
           </motion.div>
         </div>
@@ -393,8 +388,8 @@ export default function Career() {
                       </div>
 
                       <div className="mt-auto pt-6">
-                        <a
-                          href={mailtoForRole(role.title)}
+                        <button
+                          onClick={() => openApplicationForm(role.title)}
                           className={buttonVariants({
                             variant: 'outline',
                             size: 'md',
@@ -402,7 +397,7 @@ export default function Career() {
                           })}
                         >
                           Apply for this role
-                        </a>
+                        </button>
                       </div>
                     </motion.article>
                   ))}
@@ -468,10 +463,13 @@ export default function Career() {
               Send your resume to careers@ganarindustries.in. Location: Noida, UP. Vacancies and final salary offers may change based on interview, selection, security clearance, and medical clearance.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href={mailtoForRole()} className={buttonVariants({ variant: 'glow', size: 'lg' })}>
-                Email Careers Team
+              <button
+                onClick={() => openApplicationForm()}
+                className={buttonVariants({ variant: 'glow', size: 'lg' })}
+              >
+                Apply Now
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
+              </button>
               <a
                 href="https://www.ganarindustries.in"
                 target="_blank"
@@ -488,6 +486,12 @@ export default function Career() {
           </motion.div>
         </div>
       </section>
+
+      <JobApplicationForm
+        role={applicationModal.role}
+        isOpen={applicationModal.isOpen}
+        onClose={closeApplicationForm}
+      />
     </main>
   )
 }
