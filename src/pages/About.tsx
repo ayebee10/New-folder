@@ -60,9 +60,9 @@ export default function About() {
 
   const journey = [
     { year: '2021', event: 'Incorporation of GANAR Biofuel India Pvt. Ltd., Patna' },
-    { year: '2022', event: 'MoU signed with UPNEDA' },
-    { year: '2023', event: 'LoI received from GAIL India Ltd.' },
-    { year: '2024', event: 'Construction and commissioning of the 12.5 TPD Bio-CBG plant at Lalitpur' },
+    { year: '2025', event: 'MoU signed with Government of Uttar Pradesh' },
+    { year: '2025', event: 'LoI received from GAIL India Ltd.' },
+    { year: '2025', event: 'Construction and commissioning of the 12.5 TPD Bio-CBG plant at Lalitpur' },
     { year: '2025', event: 'Expansion into renewable R&D and technology partnerships' },
   ]
 

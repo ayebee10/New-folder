@@ -9,17 +9,17 @@ const timelineEvents = [
     description: 'Incorporation of GANAR Biofuel India Pvt. Ltd., Patna.',
   },
   {
-    year: '2022',
-    title: 'UPNEDA MoU Signed',
-    description: 'MoU signed with UPNEDA.',
+    year: '2025',
+    title: 'Government of Uttar Pradesh MoU Signed',
+    description: 'MoU signed with Government of Uttar Pradesh.',
   },
   {
-    year: '2023',
+    year: '2025',
     title: 'GAIL LoI Received',
     description: 'LoI received from GAIL India Ltd.',
   },
   {
-    year: '2024',
+    year: '2025',
     title: 'Lalitpur Plant Commissioning',
     description: 'Construction and commissioning of the 12.5 TPD Bio-CBG plant at Lalitpur.',
   },
