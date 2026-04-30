@@ -40,8 +40,8 @@ export default function Contact() {
     try {
       // Replace these with your actual EmailJS service and template IDs
       const result = await emailjs.send(
-        'service_areqltn', // Your EmailJS service ID
-        'template_59zgpni', // Your EmailJS template ID
+        'service_hsjcb5r', // Your EmailJS service ID
+        'template_f61abqt', // Your EmailJS template ID
         {
           from_name: formData.name,
           from_email: formData.email,
@@ -49,7 +49,7 @@ export default function Contact() {
           message: formData.message,
           to_email: 'info@ganarindustries.in',
         },
-        'awnotmzCkiGrqivEy' // Your EmailJS public key
+        'fQ6Fg-BsKcffwJcqb' // Your EmailJS public key
       )
 
       if (result.status === 200) {
